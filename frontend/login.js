@@ -1,110 +1,80 @@
 // frontend/login.js
 
-import {
-  signInWithEmailAndPassword,
-  sendPasswordResetEmail
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
-
 import { auth } from "./firebase-config.js";
+import {
+  signInWithEmailAndPassword
+} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 
 const loginForm = document.getElementById("loginForm");
 const emailInput = document.getElementById("email");
 const passwordInput = document.getElementById("password");
-const forgotPassword = document.getElementById("forgotPassword");
+const message = document.getElementById("message");
+const loginButton = document.getElementById("loginButton");
 
-
-// ===============================
-// LOGIN
-// ===============================
-loginForm?.addEventListener("submit", async (event) => {
+loginForm.addEventListener("submit", async (event) => {
   event.preventDefault();
 
   const email = emailInput.value.trim();
   const password = passwordInput.value;
 
   if (!email || !password) {
-    alert("Please enter your email and password.");
+    showMessage("Please enter email and password.", "error");
     return;
   }
 
   try {
-    const userCredential = await signInWithEmailAndPassword(
-      auth,
-      email,
-      password
-    );
+    loginButton.disabled = true;
+    loginButton.textContent = "Logging in...";
 
-    console.log("Login successful:", userCredential.user.email);
+    await signInWithEmailAndPassword(auth, email, password);
 
-    // Redirect after successful login
-    window.location.href = "dashboard.html";
+    showMessage("Login successful! Redirecting...", "success");
+
+    setTimeout(() => {
+      window.location.href = "index.html";
+    }, 1000);
 
   } catch (error) {
-    console.error("Login error:", error);
+    console.error("Login Error:", error);
 
-    let message = "Login failed. Please try again.";
+    let errorMessage = "Login failed. Please try again.";
 
     switch (error.code) {
-      case "auth/invalid-credential":
-        message = "Invalid email or password.";
+      case "auth/invalid-email":
+        errorMessage = "Please enter a valid email address.";
         break;
 
       case "auth/user-not-found":
-        message = "No account found with this email.";
+        errorMessage = "No account found with this email.";
         break;
 
       case "auth/wrong-password":
-        message = "Incorrect password.";
+        errorMessage = "Incorrect password.";
         break;
 
-      case "auth/invalid-email":
-        message = "Please enter a valid email address.";
+      case "auth/invalid-credential":
+        errorMessage = "Invalid email or password.";
         break;
 
       case "auth/too-many-requests":
-        message = "Too many login attempts. Please try again later.";
+        errorMessage = "Too many login attempts. Please try again later.";
         break;
 
-      case "auth/network-request-failed":
-        message = "Network error. Please check your internet connection.";
+      case "auth/user-disabled":
+        errorMessage = "This account has been disabled.";
         break;
     }
 
-    alert(message);
+    showMessage(errorMessage, "error");
+
+    loginButton.disabled = false;
+    loginButton.textContent = "Login";
   }
 });
 
+function showMessage(text, type) {
+  if (!message) return;
 
-// ===============================
-// FORGOT PASSWORD
-// ===============================
-forgotPassword?.addEventListener("click", async (event) => {
-  event.preventDefault();
-
-  const email = emailInput.value.trim();
-
-  if (!email) {
-    alert("Please enter your email address first.");
-    emailInput.focus();
-    return;
-  }
-
-  try {
-    await sendPasswordResetEmail(auth, email);
-
-    alert(
-      "Password reset email sent successfully. Please check your inbox."
-    );
-
-  } catch (error) {
-    console.error("Password reset error:", error);
-
-    if (error.code === "auth/user-not-found") {
-      alert("No account found with this email.");
-    } else if (error.code === "auth/invalid-email") {
-      alert("Please enter a valid email address.");
-    } else {
-      alert("Unable to send reset email. Please try again.");
-    }
-  }
-});
+  message.textContent = text;
+  message.className = `message ${type}`;
+}
