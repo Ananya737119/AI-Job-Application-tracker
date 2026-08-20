@@ -243,6 +243,11 @@ Dashboard
 
 ## 📸 Screenshots
 <img width="1799" height="525" alt="Image" src="https://github.com/user-attachments/assets/e01091da-74c7-44cb-b588-c5600e4b8f6e" />
+<img width="1588" height="912" alt="Image" src="https://github.com/user-attachments/assets/d9e10336-09d0-41da-a3f0-c922ad340070" />
+
+<img width="1586" height="369" alt="Image" src="https://github.com/user-attachments/assets/f238537d-2773-49a9-83ca-d5e6b2446f1f" />
+
+<img width="1605" height="924" alt="Image" src="https://github.com/user-attachments/assets/d142df4a-474e-477c-b5bf-84312138857f" />
 
 
 ## 🎯 Future Improvements
@@ -284,7 +289,7 @@ Recommended development tools:
 * Use Firebase Authentication for protected user access.
 * Store sensitive configuration using environment variables.
 
----
+
 
 ## 👩‍💻 Author
 
@@ -319,9 +324,9 @@ It helps students and job seekers better understand job requirements, identify i
 
 More AI-powered features and improvements will be added in future versions.
 
----
+
 
 ## ⭐ Support
 
 If you find this project useful, consider giving the repository a ⭐ **Star** on GitHub.
->>>>>>> a9129f6 (Add AI Job Application Tracker)
+
