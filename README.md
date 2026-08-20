@@ -242,7 +242,7 @@ Dashboard
 
 
 ## 📸 Screenshots
-
+<img width="1799" height="525" alt="Image" src="https://github.com/user-attachments/assets/e01091da-74c7-44cb-b588-c5600e4b8f6e" />
 
 
 ## 🎯 Future Improvements
