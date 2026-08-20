@@ -1,0 +1,439 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <title>AI Job Application Tracker</title>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+  <!-- ================================
+       NAVBAR
+  ================================= -->
+  <nav class="navbar">
+
+    <a href="/" class="logo">
+      🤖 AI Job Tracker
+    </a>
+
+    <div class="user-menu">
+
+      <div class="user-info">
+
+        <span
+          class="user-avatar"
+          id="userAvatar"
+        >
+          U
+        </span>
+
+        <div>
+          <strong id="userName">
+            User
+          </strong>
+
+          <small id="userEmail"></small>
+        </div>
+
+      </div>
+
+      <button
+        id="logoutBtn"
+        class="logout-btn"
+        type="button"
+      >
+        Logout
+      </button>
+
+    </div>
+
+  </nav>
+
+
+  <!-- ================================
+       MAIN CONTAINER
+  ================================= -->
+  <main class="container">
+
+
+    <!-- ================================
+         HERO SECTION
+    ================================= -->
+    <section class="hero">
+
+      <div>
+        <p class="hero-badge">
+          🤖 AI-Powered Career Management
+        </p>
+
+        <h1>
+          Track Your Job Applications
+          <span>Smarter with AI.</span>
+        </h1>
+
+        <p class="hero-text">
+          Organize job applications, monitor deadlines,
+          manage interviews, and analyze job descriptions
+          with Gemini AI.
+        </p>
+
+        <a href="#add-job" class="hero-btn">
+          + Add Application
+        </a>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================================
+         DASHBOARD STATISTICS
+    ================================= -->
+    <section class="stats-section">
+
+      <div class="section-heading">
+        <div>
+          <p class="section-label">
+            OVERVIEW
+          </p>
+
+          <h2>
+            Your Dashboard
+          </h2>
+        </div>
+      </div>
+
+
+      <div class="stats-grid">
+
+        <div class="stat-card">
+          <span class="stat-icon">📋</span>
+
+          <div>
+            <p>Total Applications</p>
+            <h3 id="totalJobs">0</h3>
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <span class="stat-icon">📨</span>
+
+          <div>
+            <p>Applied</p>
+            <h3 id="appliedJobs">0</h3>
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <span class="stat-icon">💬</span>
+
+          <div>
+            <p>Interviews</p>
+            <h3 id="interviewJobs">0</h3>
+          </div>
+        </div>
+
+
+        <div class="stat-card">
+          <span class="stat-icon">🎉</span>
+
+          <div>
+            <p>Offers</p>
+            <h3 id="offerJobs">0</h3>
+          </div>
+        </div>
+
+      </div>
+
+    </section>
+      <!-- ================================
+     SEARCH, FILTER & SORT
+================================= -->
+<div class="job-controls">
+
+  <!-- Search -->
+  <div class="search-box">
+    <input
+      type="text"
+      id="searchInput"
+      placeholder="Search by company or position..."
+    >
+  </div>
+
+  <!-- Status Filter -->
+  <select id="statusFilter">
+    <option value="All">All Status</option>
+    <option value="Saved">Saved</option>
+    <option value="Applied">Applied</option>
+    <option value="Interview">Interview</option>
+    <option value="Offer">Offer</option>
+    <option value="Rejected">Rejected</option>
+  </select>
+
+  <!-- Sort -->
+  <select id="sortSelect">
+    <option value="newest">Newest First</option>
+    <option value="oldest">Oldest First</option>
+    <option value="deadline">Deadline: Nearest First</option>
+    <option value="company">Company: A-Z</option>
+  </select>
+
+</div>
+     
+    <!-- ================================
+         ADD / EDIT JOB
+    ================================= -->
+    <section
+      class="job-form-section"
+      id="add-job"
+    >
+
+      <div class="section-heading">
+
+        <div>
+          <p class="section-label">
+            JOB APPLICATION
+          </p>
+
+          <h2>
+            Add New Application
+          </h2>
+
+          <p>
+            Save your job details and track your progress.
+          </p>
+        </div>
+
+      </div>
+
+
+      <form id="jobForm">
+
+        <div class="form-grid">
+
+
+          <!-- Company -->
+          <div class="form-group">
+
+            <label for="company">
+              Company Name
+            </label>
+
+            <input
+              type="text"
+              id="company"
+              placeholder="Example: Google"
+              required
+            >
+
+          </div>
+
+
+          <!-- Position -->
+          <div class="form-group">
+
+            <label for="position">
+              Job Position
+            </label>
+
+            <input
+              type="text"
+              id="position"
+              placeholder="Example: Software Engineer"
+              required
+            >
+
+          </div>
+
+
+          <!-- Deadline -->
+          <div class="form-group">
+
+            <label for="deadline">
+              Application Deadline
+            </label>
+
+            <input
+              type="date"
+              id="deadline"
+            >
+
+          </div>
+
+
+          <!-- Status -->
+          <div class="form-group">
+
+            <label for="status">
+              Application Status
+            </label>
+
+            <select id="status">
+
+              <option value="Saved">
+                Saved
+              </option>
+
+              <option value="Applied">
+                Applied
+              </option>
+
+              <option value="Interview">
+                Interview
+              </option>
+
+              <option value="Offer">
+                Offer
+              </option>
+
+              <option value="Rejected">
+                Rejected
+              </option>
+
+            </select>
+
+          </div>
+
+
+          <!-- Job Description -->
+          <div class="form-group full">
+
+            <label for="description">
+              Job Description
+            </label>
+
+            <textarea
+              id="description"
+              rows="7"
+              placeholder="Paste the complete job description here..."
+            ></textarea>
+
+
+            <button
+              type="button"
+              id="analyzeBtn"
+              class="analyze-btn"
+            >
+              🤖 Analyze with AI
+            </button>
+
+          </div>
+
+        </div>
+
+
+        <!-- Form Submit -->
+        <div class="form-actions">
+
+          <button
+            type="submit"
+            class="submit-btn"
+          >
+            Save Application
+          </button>
+
+        </div>
+
+      </form>
+
+    </section>
+
+
+    <!-- ================================
+         AI ANALYSIS RESULT
+    ================================= -->
+    <section
+      id="analysisResult"
+      class="analysis-result"
+      style="display: none;"
+    >
+    </section>
+
+
+    <!-- ================================
+         APPLICATION LIST
+    ================================= -->
+    <section class="applications-section">
+
+      <div class="section-heading">
+
+        <div>
+          <p class="section-label">
+            APPLICATIONS
+          </p>
+
+          <h2>
+            Your Job Applications
+          </h2>
+
+          <p>
+            View, edit, and manage all your saved applications.
+          </p>
+        </div>
+
+      </div>
+
+
+      <!-- Job List -->
+      <div
+        id="jobList"
+        class="job-list"
+      >
+
+        <p class="empty">
+          Loading applications...
+        </p>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================================
+         FOOTER
+    ================================= -->
+    <footer class="footer">
+
+      <p>
+        © 2026 AI Job Application Tracker.
+        Built with ❤️ and Gemini AI.
+      </p>
+
+    </footer>
+
+  </main>
+
+
+  <!-- ================================
+       FIREBASE SDK
+  ================================= -->
+
+  <!-- Firebase App -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+  <!-- Firebase Authentication -->
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+
+  <!-- ================================
+       PROJECT JAVASCRIPT
+  ================================= -->
+
+  <!-- Firebase Configuration -->
+  <script src="firebase-config.js"></script>
+
+  <!-- Dashboard Application -->
+  <script src="app.js"></script>
+
+</body>
+</html>

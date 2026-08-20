@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+
+  <meta
+    name="viewport"
+    content="width=device-width, initial-scale=1.0"
+  >
+
+  <meta
+    name="description"
+    content="Create an account for AI Job Application Tracker"
+  >
+
+  <title>Sign Up | AI Job Application Tracker</title>
+
+  <link rel="stylesheet" href="auth.css">
+</head>
+
+<body>
+
+  <div class="auth-page">
+
+    <!-- ================================
+         LEFT BRANDING SECTION
+    ================================= -->
+    <section class="auth-brand">
+
+      <div class="brand-content">
+
+        <a href="login.html" class="brand-logo">
+          🤖 AI Job Tracker
+        </a>
+
+        <div class="brand-text">
+
+          <span class="brand-badge">
+            START YOUR CAREER JOURNEY
+          </span>
+
+          <h1>
+            Your Career.
+            <span>Organized Smarter.</span>
+          </h1>
+
+          <p>
+            Create your account and manage all your job
+            applications in one secure, AI-powered dashboard.
+          </p>
+
+        </div>
+
+
+        <!-- Features -->
+        <div class="feature-list">
+
+          <div class="feature-item">
+
+            <span class="feature-icon">
+              🔐
+            </span>
+
+            <div>
+              <h3>Secure Account</h3>
+
+              <p>
+                Your job applications are protected with
+                Firebase Authentication.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="feature-item">
+
+            <span class="feature-icon">
+              🤖
+            </span>
+
+            <div>
+              <h3>AI-Powered Analysis</h3>
+
+              <p>
+                Understand job requirements and important
+                skills using Gemini AI.
+              </p>
+            </div>
+
+          </div>
+
+
+          <div class="feature-item">
+
+            <span class="feature-icon">
+              🚀
+            </span>
+
+            <div>
+              <h3>Track Your Growth</h3>
+
+              <p>
+                Manage applications, interviews, offers,
+                and career opportunities.
+              </p>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- ================================
+         RIGHT SIGNUP SECTION
+    ================================= -->
+    <section class="auth-form-section">
+
+      <div class="auth-card">
+
+        <!-- Mobile Logo -->
+        <a href="login.html" class="mobile-logo">
+          🤖 AI Job Tracker
+        </a>
+
+
+        <!-- Header -->
+        <div class="auth-header">
+
+          <p class="auth-label">
+            CREATE ACCOUNT
+          </p>
+
+          <h2>
+            Start tracking smarter
+          </h2>
+
+          <p>
+            Create your account and take control of your
+            job search journey.
+          </p>
+
+        </div>
+
+
+        <!-- Authentication Message -->
+        <div
+          id="authMessage"
+          class="auth-message"
+          style="display: none;"
+        >
+        </div>
+
+
+        <!-- ================================
+             SIGNUP FORM
+        ================================= -->
+        <form id="signupForm">
+
+          <!-- Full Name -->
+          <div class="auth-group">
+
+            <label for="signupName">
+              Full Name
+            </label>
+
+            <input
+              type="text"
+              id="signupName"
+              placeholder="Enter your full name"
+              autocomplete="name"
+              required
+            >
+
+          </div>
+
+
+          <!-- Email -->
+          <div class="auth-group">
+
+            <label for="signupEmail">
+              Email Address
+            </label>
+
+            <input
+              type="email"
+              id="signupEmail"
+              placeholder="you@example.com"
+              autocomplete="email"
+              required
+            >
+
+          </div>
+
+
+          <!-- Password -->
+          <div class="auth-group">
+
+            <label for="signupPassword">
+              Password
+            </label>
+
+            <input
+              type="password"
+              id="signupPassword"
+              placeholder="Minimum 6 characters"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+
+          </div>
+
+
+          <!-- Confirm Password -->
+          <div class="auth-group">
+
+            <label for="confirmPassword">
+              Confirm Password
+            </label>
+
+            <input
+              type="password"
+              id="confirmPassword"
+              placeholder="Re-enter your password"
+              autocomplete="new-password"
+              minlength="6"
+              required
+            >
+
+          </div>
+
+
+          <!-- Submit Button -->
+          <button
+            type="submit"
+            class="auth-btn"
+          >
+            Create Account
+          </button>
+
+        </form>
+
+
+        <!-- Login Link -->
+        <p class="auth-switch">
+          Already have an account?
+          <a href="login.html">
+            Login
+          </a>
+        </p>
+
+
+        <!-- Footer -->
+        <p class="auth-footer">
+          © 2026 AI Job Application Tracker
+        </p>
+
+      </div>
+
+    </section>
+
+  </div>
+
+
+  <!-- ================================
+       FIREBASE SDK
+  ================================= -->
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+
+  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+
+
+  <!-- ================================
+       PROJECT JAVASCRIPT
+  ================================= -->
+
+  <script src="firebase-config.js"></script>
+
+  <script src="auth.js"></script>
+
+</body>
+</html>
