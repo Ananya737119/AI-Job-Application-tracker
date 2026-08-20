@@ -1,26 +1,32 @@
 <<<<<<< HEAD
+<<<<<<< HEAD
 # AI-Job-Application-tracker
 # AI Job Application Tracker  A smart web application to track job applications, manage application status, and analyze job descriptions using AI. Built with HTML, CSS, JavaScript, Node.js, MongoDB, Firebase, and Gemini AI.
 =======
 
 
+=======
+>>>>>>> a9129f6 (Add AI Job Application Tracker)
 # 🤖 AI Job Application Tracker
 
-A professional full-stack web application that helps users **track job applications, analyze job descriptions with AI, manage application status, and organize their job search** in one place.
+An **AI-powered Job Application Management System** that helps users track job applications, manage interviews, monitor application status, and analyze job descriptions using **Gemini AI**.
+
+---
 
 ## 🚀 Features
 
-* 🔐 User Authentication with Firebase
-* 📊 Job Application Dashboard
-* 📝 Add, edit, and delete job applications
-* 🔎 Track application status
-* 🤖 AI-powered Job Description Analysis
-* 📄 Resume/Application management
-* 📈 Application statistics
-* 🔔 Application status tracking
-* 📱 Fully responsive UI
-* 🌙 Modern professional interface
-* 🔒 Secure backend API
+* 🔐 Firebase Email/Password Authentication
+* 📋 Add and manage job applications
+* 📊 Professional dashboard
+* 📈 Track application status
+* 🤖 Gemini AI job description analysis
+* 🎯 Extract required skills and ATS keywords
+* 💼 Track interviews and job offers
+* 📱 Responsive user interface
+* 🔒 Secure environment configuration
+* ⚡ REST API-based backend
+
+---
 
 ## 🛠️ Tech Stack
 
@@ -35,23 +41,15 @@ A professional full-stack web application that helps users **track job applicati
 
 * Node.js
 * Express.js
-* MongoDB
 * Firebase Admin SDK
-
-### AI
-
-* Google Gemini API
-
-### Development Tools
-
-* Git & GitHub
-* VS Code
-* Nodemon
+* Gemini AI
 * REST API
+
+---
 
 ## 📁 Project Structure
 
-
+```text
 AI-Job-Application-Tracker/
 │
 ├── frontend/
@@ -59,6 +57,7 @@ AI-Job-Application-Tracker/
 │   ├── login.html
 │   ├── signup.html
 │   ├── app.js
+│   ├── style.css
 │   ├── auth.css
 │   └── firebase-config.js
 │
@@ -66,7 +65,11 @@ AI-Job-Application-Tracker/
 │   ├── server.js
 │   ├── firebase.js
 │   ├── gemini.js
+│   │
 │   ├── routes/
+│   │   ├── jobRoutes.js
+│   │   └── aiRoutes.js
+│   │
 │   ├── controllers/
 │   └── models/
 │
@@ -74,115 +77,259 @@ AI-Job-Application-Tracker/
 ├── .gitignore
 ├── package.json
 └── README.md
+```
 
+---
 
-## ⚙️ Installation
+## ⚙️ Installation & Setup
 
-### 1. Clone the repository
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/Ananya737119/AI-Job-Application-Tracker.git
+git clone https://github.com/your-username/AI-Job-Application-Tracker.git
+```
+
+### 2. Navigate to the Project
+
+```bash
 cd AI-Job-Application-Tracker
 ```
 
-### 2. Install dependencies
+### 3. Install Dependencies
 
 ```bash
 npm install
 ```
 
-### 3. Configure environment variables
+---
 
-Create a `.env` file in the project root:
+## 🔥 Firebase Configuration
+
+1. Open the Firebase Console.
+2. Create a new Firebase project.
+3. Enable **Firebase Authentication**.
+4. Enable **Email/Password** sign-in.
+5. Create a Firebase Web App.
+6. Add your Firebase configuration to:
+
+```text
+frontend/firebase-config.js
+```
+
+7. Configure Firebase Admin SDK credentials for the backend.
+
+---
+
+## 🤖 Gemini AI Configuration
+
+Create a Gemini API key and configure it in your `.env` file.
+
+Example:
 
 ```env
 PORT=5000
-
-MONGODB_URI=your_mongodb_connection_string
-
 GEMINI_API_KEY=your_gemini_api_key
 
 FIREBASE_PROJECT_ID=your_project_id
-FIREBASE_CLIENT_EMAIL=your_firebase_client_email
-FIREBASE_PRIVATE_KEY="your_firebase_private_key"
+FIREBASE_CLIENT_EMAIL=your_client_email
+FIREBASE_PRIVATE_KEY="your_private_key"
 ```
 
-> ⚠️ Never upload `.env` or Firebase private keys to GitHub.
+> ⚠️ Never publish API keys, Firebase private keys, or `.env` files on GitHub.
 
-### 4. Start the development server
+---
+
+## 🔒 Environment Security
+
+Add the following to `.gitignore`:
+
+```text
+node_modules/
+.env
+serviceAccountKey.json
+```
+
+This prevents sensitive credentials from being accidentally committed to GitHub.
+
+---
+
+## ▶️ Run the Application
+
+Start the development server with:
 
 ```bash
 npm run dev
 ```
 
-The application will run locally at:
+Or run the backend directly:
+
+```bash
+node backend/server.js
+```
+
+The application will be available at:
 
 ```text
 http://localhost:5000
 ```
 
-## 🤖 AI Job Description Analysis
+---
 
-The application uses Gemini AI to analyze job descriptions and provide useful information such as:
+## 🧠 Gemini AI Job Analysis
 
-* Required skills
-* Technical skills
-* Experience requirements
-* Important keywords
+The AI module analyzes job descriptions and can help identify:
+
+* Required technical skills
+* Soft skills
+* ATS keywords
 * Job responsibilities
-* Candidate skill matching
-* Improvement suggestions
+* Required qualifications
+* Technologies mentioned in the job description
 
-## 📊 Dashboard
+### Example Workflow
 
-The dashboard can help users monitor:
+```text
+Job Description
+       ↓
+Gemini AI Analysis
+       ↓
+Extract Skills
+       ↓
+Extract ATS Keywords
+       ↓
+Analyze Requirements
+       ↓
+Display Results
+```
 
-| Metric             | Description                    |
-| ------------------ | ------------------------------ |
-| Total Applications | Number of jobs applied for     |
-| Applied            | Applications submitted         |
-| Interview          | Interview-stage applications   |
-| Selected           | Successful applications        |
-| Rejected           | Rejected applications          |
-| Pending            | Applications awaiting response |
+---
 
-## 🔐 Security
+## 📊 Application Tracking
 
-The project follows basic security practices:
+Users can manage applications through different stages:
 
-* Firebase Authentication
-* Environment variables for secrets
-* Protected backend APIs
-* Secure Firebase Admin configuration
-* `.gitignore` for sensitive files
+| Status          | Description                   |
+| --------------- | ----------------------------- |
+| 🟡 Applied      | Application submitted         |
+| 🔵 Under Review | Application is being reviewed |
+| 🟣 Interview    | Interview scheduled           |
+| 🟢 Selected     | Candidate selected            |
+| 🔴 Rejected     | Application rejected          |
+| ⚪ Withdrawn     | Application withdrawn         |
+
+---
+
+## 🔄 Application Workflow
+
+```text
+User
+ │
+ ▼
+Signup / Login
+ │
+ ▼
+Dashboard
+ │
+ ├── Add Job Application
+ │
+ ├── Track Application
+ │
+ ├── Manage Interviews
+ │
+ ├── Track Offers
+ │
+ └── Analyze Job Description
+          │
+          ▼
+      Gemini AI
+          │
+          ▼
+   Skills + ATS Keywords
+```
+
+## 📸 Screenshots
+
+
 
 ## 🎯 Future Improvements
 
+* 🧠 AI-powered resume matching
+* 📄 Resume analysis
+* 🎯 Job compatibility score
+* 🤖 AI interview preparation
 * 📧 Email notifications
-* 📅 Interview calendar
-* 📄 AI resume analyzer
-* 🎯 Job recommendation system
-* 📊 Advanced analytics
-* 🔗 Job-board API integration
-* 🧠 Resume-to-job matching
-* ☁️ Cloud deployment
+* ⏰ Interview reminders
+* 📈 Advanced application analytics
+* 🌙 Dark mode
+* 🔎 Advanced job search
+* 🔗 LinkedIn integration
+* 📱 Progressive Web App support
+
+---
+
+## 🧪 Development
+
+Recommended development tools:
+
+* Visual Studio Code
+* Node.js
+* npm
+* Git
+* GitHub
+* Firebase
+* Gemini AI
+
+---
+
+## 🔐 Security Best Practices
+
+* Never expose Gemini API keys in frontend JavaScript.
+* Never commit `.env` to GitHub.
+* Keep Firebase Admin credentials on the server.
+* Validate API requests on the backend.
+* Use Firebase Authentication for protected user access.
+* Store sensitive configuration using environment variables.
+
+---
 
 ## 👩‍💻 Author
 
 **Ananya Sinha**
 
-B.Tech CSE Student
-Roorkee Institute of Technology
+B.Tech Computer Science & Engineering
 
-### 💡 Project Goal
+Interested in:
 
-This project is designed to make the job-search process more **organized, intelligent, and efficient** by combining job application tracking with AI-powered analysis.
-
-## ⭐ Support
-
-If you find this project useful, consider giving the repository a ⭐ on GitHub.
+* Frontend Development
+* AI Engineering
+* JavaScript
+* Python
+* C++
+* Software Development
 
 ---
 
+<<<<<<< HEAD
 **Built with ❤️ using Node.js, Firebase, MongoDB & Gemini AI.**
 >>>>>>> 6ddff72 (Initial commit - AI Job Application Tracker)
+=======
+## ⭐ Project Objective
+
+The main objective of this project is to create a **smart and centralized job application management platform** that combines application tracking with **AI-powered job description analysis**.
+
+It helps students and job seekers better understand job requirements, identify important ATS keywords, organize applications, and manage their overall job search process.
+
+---
+
+## 📌 Project Status
+
+🚧 **Currently in Development**
+
+More AI-powered features and improvements will be added in future versions.
+
+---
+
+## ⭐ Support
+
+If you find this project useful, consider giving the repository a ⭐ **Star** on GitHub.
+>>>>>>> a9129f6 (Add AI Job Application Tracker)

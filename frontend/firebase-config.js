@@ -1,54 +1,120 @@
-// frontend/firebase-config.js
+/* =========================================
+   AI JOB APPLICATION TRACKER
+   Firebase Web Configuration
+========================================= */
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/11.0.2/firebase-app.js";
+import { initializeApp } from
+  "https://www.gstatic.com/firebasejs/10.12.5/firebase-app.js";
 
 import {
-  getAuth
-} from "https://www.gstatic.com/firebasejs/11.0.2/firebase-auth.js";
+  getAuth,
+  onAuthStateChanged,
+  signOut
+} from
+  "https://www.gstatic.com/firebasejs/10.12.5/firebase-auth.js";
 
 
-// Firebase configuration
+/* =========================================
+   FIREBASE CONFIG
+========================================= */
+
 const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.firebasestorage.app",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID"
+
+  apiKey:
+    "YOUR_FIREBASE_API_KEY",
+
+  authDomain:
+    "YOUR_PROJECT_ID.firebaseapp.com",
+
+  projectId:
+    "YOUR_PROJECT_ID",
+
+  storageBucket:
+    "YOUR_PROJECT_ID.firebasestorage.app",
+
+  messagingSenderId:
+    "YOUR_MESSAGING_SENDER_ID",
+
+  appId:
+    "YOUR_FIREBASE_APP_ID"
+
 };
 
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+/* =========================================
+   INITIALIZE FIREBASE
+========================================= */
+
+const app =
+  initializeApp(firebaseConfig);
 
 
-// Initialize Authentication
-const auth = getAuth(app);
+/* =========================================
+   FIREBASE AUTH
+========================================= */
+
+const auth =
+  getAuth(app);
 
 
-// Export Firebase services
-export { app, auth };
+/* =========================================
+   AUTH STATE LISTENER
+========================================= */
+
+function watchAuthState(callback) {
+
+  return onAuthStateChanged(
+    auth,
+    (user) => {
+
+      if (typeof callback === "function") {
+
+        callback(user);
+
+      }
+
+    }
+  );
+
+}
 
 
+/* =========================================
+   LOGOUT
+========================================= */
 
-// Import the functions you need from the SDKs you need
-import { initializeApp } from "firebase/app";
-import { getAnalytics } from "firebase/analytics";
-// TODO: Add SDKs for Firebase products that you want to use
-// https://firebase.google.com/docs/web/setup#available-libraries
+async function logoutUser() {
 
-// Your web app's Firebase configuration
-// For Firebase JS SDK v7.20.0 and later, measurementId is optional
-const firebaseConfig = {
-  apiKey: "AIzaSyAj6SjT7QsGAEkioS9bGq-YR44KsJiJa_k",
-  authDomain: "ai-job-application-track-5cbe5.firebaseapp.com",
-  projectId: "ai-job-application-track-5cbe5",
-  storageBucket: "ai-job-application-track-5cbe5.firebasestorage.app",
-  messagingSenderId: "870887620764",
-  appId: "1:870887620764:web:2ebcd3855c237586acad59",
-  measurementId: "G-71G5XK0LH3"
+  try {
+
+    await signOut(auth);
+
+    window.location.href =
+      "login.html";
+
+  } catch (error) {
+
+    console.error(
+      "Logout failed:",
+      error
+    );
+
+    alert(
+      "Unable to logout. Please try again."
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   EXPORT
+========================================= */
+
+export {
+  app,
+  auth,
+  watchAuthState,
+  logoutUser
 };
-
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
-const analytics = getAnalytics(app);

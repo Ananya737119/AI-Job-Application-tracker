@@ -1,955 +1,1145 @@
-  // =====================================
-// AI JOB APPLICATION TRACKER - APP.JS
-// =====================================
+/* =========================================
+   AI JOB APPLICATION TRACKER
+   Dashboard JavaScript
+========================================= */
 
-const API_URL = "/api/jobs";
-
-// =====================================
-// DOM ELEMENTS
-// =====================================
-
-const jobForm = document.getElementById("jobForm");
-const jobList = document.getElementById("jobList");
-
-const companyInput = document.getElementById("company");
-const positionInput = document.getElementById("position");
-const deadlineInput = document.getElementById("deadline");
-const statusInput = document.getElementById("status");
-const descriptionInput = document.getElementById("description");
-
-const submitButton = jobForm.querySelector(
-  'button[type="submit"]'
-);
-
-const analyzeBtn = document.getElementById("analyzeBtn");
-const analysisResult = document.getElementById("analysisResult");
-
-const totalJobs = document.getElementById("totalJobs");
-const appliedJobs = document.getElementById("appliedJobs");
-const interviewJobs = document.getElementById("interviewJobs");
-const offerJobs = document.getElementById("offerJobs");
-
-const logoutBtn = document.getElementById("logoutBtn");
-const userName = document.getElementById("userName");
-const userEmail = document.getElementById("userEmail");
-const userAvatar = document.getElementById("userAvatar");
-
-// Search + Filter + Sort
-const searchInput = document.getElementById("searchInput");
-const statusFilter = document.getElementById("statusFilter");
-const sortSelect = document.getElementById("sortSelect");
-
-// =====================================
-// APP STATE
-// =====================================
-
-let editingJobId = null;
-let allApplications = [];
+import {
+  auth,
+  watchAuthState,
+  logoutUser
+} from "./firebase-config.js";
 
 
-// =====================================
-// AUTH HEADERS
-// =====================================
+/* =========================================
+   CONFIGURATION
+========================================= */
 
-async function getAuthHeaders() {
-  const user = auth.currentUser;
+const API_BASE_URL =
+  "http://localhost:5000/api";
+
+
+/* =========================================
+   DOM ELEMENTS
+========================================= */
+
+const userNameElement =
+  document.getElementById("userName");
+
+const logoutButton =
+  document.getElementById("logoutBtn");
+
+const jobForm =
+  document.getElementById("jobForm");
+
+const applicationsBody =
+  document.getElementById("applicationsBody");
+
+const emptyState =
+  document.getElementById("emptyState");
+
+const totalApplications =
+  document.getElementById("totalApplications");
+
+const appliedCount =
+  document.getElementById("appliedCount");
+
+const interviewCount =
+  document.getElementById("interviewCount");
+
+const offerCount =
+  document.getElementById("offerCount");
+
+const jobDescription =
+  document.getElementById("jobDescription");
+
+const analyzeButton =
+  document.getElementById("analyzeBtn");
+
+const aiResult =
+  document.getElementById("aiResult");
+
+const aiStatus =
+  document.getElementById("aiStatus");
+
+const dashboardMessage =
+  document.getElementById("dashboardMessage");
+
+
+/* =========================================
+   CURRENT USER
+========================================= */
+
+let currentUser = null;
+
+
+/* =========================================
+   AUTHENTICATION
+========================================= */
+
+watchAuthState(async (user) => {
 
   if (!user) {
-    window.location.href = "login.html";
-    throw new Error("User is not authenticated");
-  }
 
-  const token = await user.getIdToken();
+    window.location.href =
+      "login.html";
 
-  return {
-    "Content-Type": "application/json",
-    Authorization: `Bearer ${token}`
-  };
-}
-
-
-// =====================================
-// AUTH GUARD
-// =====================================
-
-auth.onAuthStateChanged(async (user) => {
-  if (!user) {
-    window.location.href = "login.html";
     return;
+
   }
 
-  const name =
-    user.displayName ||
-    user.email?.split("@")[0] ||
-    "User";
 
-  if (userName) {
-    userName.textContent = name;
+  currentUser = user;
+
+
+  if (userNameElement) {
+
+    userNameElement.textContent =
+      user.displayName ||
+      user.email ||
+      "User";
+
   }
 
-  if (userEmail) {
-    userEmail.textContent = user.email || "";
-  }
-
-  if (userAvatar) {
-    userAvatar.textContent =
-      name.charAt(0).toUpperCase();
-  }
 
   await loadApplications();
+
 });
 
 
-// =====================================
-// LOGOUT
-// =====================================
+/* =========================================
+   LOGOUT
+========================================= */
 
-if (logoutBtn) {
-  logoutBtn.addEventListener("click", async () => {
-    const confirmed = confirm(
-      "Are you sure you want to logout?"
-    );
+if (logoutButton) {
 
-    if (!confirmed) return;
+  logoutButton.addEventListener(
+    "click",
+    async () => {
 
-    try {
-      await auth.signOut();
-      window.location.href = "login.html";
+      await logoutUser();
 
-    } catch (error) {
-      console.error("Logout error:", error);
-      alert("Failed to logout.");
     }
-  });
+  );
+
 }
 
 
-// =====================================
-// LOAD APPLICATIONS
-// =====================================
+/* =========================================
+   ADD JOB APPLICATION
+========================================= */
+
+if (jobForm) {
+
+  jobForm.addEventListener(
+    "submit",
+    async (event) => {
+
+      event.preventDefault();
+
+
+      if (!currentUser) {
+
+        showMessage(
+          "Please login first.",
+          "error"
+        );
+
+        return;
+
+      }
+
+
+      const formData =
+        new FormData(jobForm);
+
+
+      const jobData = {
+
+        userId:
+          currentUser.uid,
+
+        company:
+          formData.get("company")?.trim(),
+
+        position:
+          formData.get("position")?.trim(),
+
+        location:
+          formData.get("location")?.trim(),
+
+        jobType:
+          formData.get("jobType") ||
+          "Full-time",
+
+        status:
+          formData.get("status") ||
+          "Applied",
+
+        applicationDate:
+          formData.get("applicationDate"),
+
+        jobUrl:
+          formData.get("jobUrl")?.trim(),
+
+        notes:
+          formData.get("notes")?.trim()
+
+      };
+
+
+      try {
+
+        setButtonLoading(
+          jobForm.querySelector(
+            'button[type="submit"]'
+          ),
+          true,
+          "Adding..."
+        );
+
+
+        const response =
+          await fetch(
+            `${API_BASE_URL}/jobs`,
+            {
+
+              method: "POST",
+
+              headers: {
+                "Content-Type":
+                  "application/json"
+              },
+
+              body:
+                JSON.stringify(jobData)
+
+            }
+          );
+
+
+        const data =
+          await response.json();
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            data.message ||
+            "Unable to add application"
+          );
+
+        }
+
+
+        showMessage(
+          "Job application added successfully!",
+          "success"
+        );
+
+
+        jobForm.reset();
+
+
+        await loadApplications();
+
+      } catch (error) {
+
+        console.error(
+          "Add application error:",
+          error
+        );
+
+
+        showMessage(
+          error.message ||
+          "Failed to add application.",
+          "error"
+        );
+
+      } finally {
+
+        setButtonLoading(
+          jobForm.querySelector(
+            'button[type="submit"]'
+          ),
+          false,
+          "Add Application"
+        );
+
+      }
+
+    }
+  );
+
+}
+
+
+/* =========================================
+   LOAD APPLICATIONS
+========================================= */
 
 async function loadApplications() {
+
+  if (!currentUser) {
+    return;
+  }
+
+
   try {
-    if (jobList) {
-      jobList.innerHTML = `
-        <p class="empty">Loading applications...</p>
-      `;
-    }
 
-    const response = await fetch(API_URL, {
-      headers: await getAuthHeaders()
-    });
+    const response =
+      await fetch(
+        `${API_BASE_URL}/jobs?userId=${encodeURIComponent(
+          currentUser.uid
+        )}`
+      );
 
-    const data = await response.json();
 
-    if (!response.ok || !data.success) {
+    const data =
+      await response.json();
+
+
+    if (!response.ok) {
+
       throw new Error(
         data.message ||
         "Failed to load applications"
       );
+
     }
 
-    allApplications = data.jobs || [];
 
-    updateDashboard(allApplications);
+    const jobs =
+      data.jobs || [];
 
-    applyFiltersAndSort();
+
+    renderApplications(jobs);
+
+    updateStatistics(jobs);
 
   } catch (error) {
-    console.error("Load error:", error);
 
-    if (jobList) {
-      jobList.innerHTML = `
-        <p class="empty">
-          Unable to load applications.
-          Please try again.
-        </p>
+    console.error(
+      "Load applications error:",
+      error
+    );
+
+
+    if (applicationsBody) {
+
+      applicationsBody.innerHTML = `
+        <tr>
+          <td colspan="7">
+            <div class="empty-state">
+              <div>⚠️</div>
+              <h3>Unable to load applications</h3>
+              <p>
+                Make sure the backend server is running.
+              </p>
+            </div>
+          </td>
+        </tr>
       `;
+
     }
+
   }
+
 }
 
 
-// =====================================
-// ADD OR UPDATE APPLICATION
-// =====================================
+/* =========================================
+   RENDER APPLICATIONS
+========================================= */
 
-if (jobForm) {
-  jobForm.addEventListener(
-    "submit",
-    async (event) => {
-      event.preventDefault();
+function renderApplications(jobs) {
 
-      const jobData = {
-        company: companyInput.value.trim(),
-        position: positionInput.value.trim(),
-        deadline: deadlineInput.value,
-        status: statusInput.value,
-        description: descriptionInput.value.trim()
-      };
+  if (!applicationsBody) {
+    return;
+  }
 
-      if (!jobData.company || !jobData.position) {
-        alert(
-          "Company name and job position are required."
+
+  if (!jobs.length) {
+
+    applicationsBody.innerHTML = "";
+
+    if (emptyState) {
+      emptyState.style.display =
+        "block";
+    }
+
+    return;
+
+  }
+
+
+  if (emptyState) {
+    emptyState.style.display =
+      "none";
+  }
+
+
+  applicationsBody.innerHTML =
+    jobs.map((job) => {
+
+      const statusClass =
+        normalizeStatus(
+          job.status
         );
-        return;
-      }
 
-      const isEditing = Boolean(editingJobId);
 
-      try {
-        submitButton.disabled = true;
+      return `
 
-        submitButton.textContent = isEditing
-          ? "Saving Changes..."
-          : "Saving Application...";
+        <tr>
 
-        const url = isEditing
-          ? `${API_URL}/${editingJobId}`
-          : API_URL;
+          <td>
+            <strong>
+              ${escapeHTML(
+                job.company || "-"
+              )}
+            </strong>
+          </td>
 
-        const method = isEditing
-          ? "PUT"
-          : "POST";
+          <td>
+            ${escapeHTML(
+              job.position || "-"
+            )}
+          </td>
 
-        const response = await fetch(url, {
-          method,
-          headers: await getAuthHeaders(),
-          body: JSON.stringify(jobData)
-        });
+          <td>
+            ${escapeHTML(
+              job.location || "-"
+            )}
+          </td>
 
-        const data = await response.json();
+          <td>
+            ${escapeHTML(
+              job.applicationDate || "-"
+            )}
+          </td>
 
-        if (!response.ok || !data.success) {
-          throw new Error(
-            data.message ||
-            "Failed to save application"
+          <td>
+
+            <span class="status ${statusClass}">
+              ${escapeHTML(
+                job.status || "Applied"
+              )}
+            </span>
+
+          </td>
+
+          <td>
+
+            <div class="table-actions">
+
+              ${
+                job.jobUrl
+                  ? `
+                    <a
+                      href="${escapeAttribute(
+                        job.jobUrl
+                      )}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="view-btn"
+                    >
+                      View
+                    </a>
+                  `
+                  : ""
+              }
+
+              <button
+                class="delete-btn"
+                data-id="${escapeAttribute(
+                  job._id
+                )}"
+              >
+                Delete
+              </button>
+
+            </div>
+
+          </td>
+
+        </tr>
+
+      `;
+
+    }).join("");
+
+
+  document
+    .querySelectorAll(".delete-btn")
+    .forEach((button) => {
+
+      button.addEventListener(
+        "click",
+        () => {
+
+          deleteApplication(
+            button.dataset.id
           );
+
         }
-
-        alert(
-          isEditing
-            ? "Application updated successfully!"
-            : "Application added successfully!"
-        );
-
-        resetForm();
-        await loadApplications();
-
-      } catch (error) {
-        console.error("Save error:", error);
-
-        alert(
-          error.message ||
-          "Failed to save application."
-        );
-
-      } finally {
-        submitButton.disabled = false;
-
-        if (!editingJobId) {
-          submitButton.textContent =
-            "Save Application";
-        }
-      }
-    }
-  );
-}
-
-
-// =====================================
-// START EDIT
-// =====================================
-
-async function startEdit(id) {
-  try {
-    const response = await fetch(
-      `${API_URL}/${id}`,
-      {
-        headers: await getAuthHeaders()
-      }
-    );
-
-    const data = await response.json();
-
-    if (!response.ok || !data.success) {
-      throw new Error(
-        data.message ||
-        "Failed to load application"
       );
-    }
 
-    const job = data.job;
+    });
 
-    editingJobId = job.id;
+}
 
-    companyInput.value = job.company || "";
-    positionInput.value = job.position || "";
-    deadlineInput.value = job.deadline || "";
-    statusInput.value = job.status || "Saved";
-    descriptionInput.value =
-      job.description || "";
 
-    submitButton.textContent = "Save Changes";
+/* =========================================
+   DELETE APPLICATION
+========================================= */
 
-    addCancelButton();
+async function deleteApplication(
+  jobId
+) {
 
-    const formSection =
-      document.getElementById("add-job");
+  if (!jobId) {
+    return;
+  }
 
-    if (formSection) {
-      formSection.scrollIntoView({
-        behavior: "smooth"
-      });
-    }
 
-  } catch (error) {
-    console.error("Edit error:", error);
-
-    alert(
-      error.message ||
-      "Failed to load job application."
+  const confirmed =
+    window.confirm(
+      "Are you sure you want to delete this application?"
     );
-  }
-}
 
 
-// =====================================
-// ADD CANCEL EDIT BUTTON
-// =====================================
-
-function addCancelButton() {
-  const existingButton =
-    document.getElementById("cancelEditBtn");
-
-  if (existingButton) return;
-
-  const cancelButton =
-    document.createElement("button");
-
-  cancelButton.type = "button";
-  cancelButton.id = "cancelEditBtn";
-  cancelButton.className = "cancel-edit-btn";
-  cancelButton.textContent = "Cancel";
-
-  cancelButton.addEventListener(
-    "click",
-    resetForm
-  );
-
-  const formActions =
-    document.querySelector(".form-actions");
-
-  if (formActions) {
-    formActions.appendChild(cancelButton);
-  } else {
-    submitButton.parentElement.appendChild(
-      cancelButton
-    );
-  }
-}
-
-
-// =====================================
-// RESET FORM
-// =====================================
-
-function resetForm() {
-  if (jobForm) {
-    jobForm.reset();
+  if (!confirmed) {
+    return;
   }
 
-  editingJobId = null;
-
-  if (submitButton) {
-    submitButton.textContent =
-      "Save Application";
-  }
-
-  const cancelButton =
-    document.getElementById("cancelEditBtn");
-
-  if (cancelButton) {
-    cancelButton.remove();
-  }
-}
-
-
-// =====================================
-// DELETE APPLICATION
-// =====================================
-
-async function deleteApplication(id) {
-  const confirmed = confirm(
-    "Are you sure you want to delete this application?"
-  );
-
-  if (!confirmed) return;
 
   try {
-    const response = await fetch(
-      `${API_URL}/${id}`,
-      {
-        method: "DELETE",
-        headers: await getAuthHeaders()
-      }
-    );
 
-    const data = await response.json();
+    const response =
+      await fetch(
+        `${API_BASE_URL}/jobs/${encodeURIComponent(
+          jobId
+        )}`,
+        {
+          method: "DELETE"
+        }
+      );
 
-    if (!response.ok || !data.success) {
+
+    const data =
+      await response.json();
+
+
+    if (!response.ok) {
+
       throw new Error(
         data.message ||
         "Failed to delete application"
       );
+
     }
 
-    if (editingJobId === id) {
-      resetForm();
-    }
+
+    showMessage(
+      "Application deleted successfully.",
+      "success"
+    );
+
 
     await loadApplications();
 
-    alert(
-      "Job application deleted successfully!"
+  } catch (error) {
+
+    console.error(
+      "Delete application error:",
+      error
+    );
+
+
+    showMessage(
+      error.message ||
+      "Failed to delete application.",
+      "error"
+    );
+
+  }
+
+}
+
+
+/* =========================================
+   UPDATE STATISTICS
+========================================= */
+
+function updateStatistics(jobs) {
+
+  const total =
+    jobs.length;
+
+
+  const applied =
+    jobs.filter(
+      job =>
+        normalizeStatus(
+          job.status
+        ) === "applied"
+    ).length;
+
+
+  const interviews =
+    jobs.filter(
+      job =>
+        normalizeStatus(
+          job.status
+        ) === "interview"
+    ).length;
+
+
+  const offers =
+    jobs.filter(
+      job =>
+        normalizeStatus(
+          job.status
+        ) === "offer"
+    ).length;
+
+
+  if (totalApplications) {
+    totalApplications.textContent =
+      total;
+  }
+
+
+  if (appliedCount) {
+    appliedCount.textContent =
+      applied;
+  }
+
+
+  if (interviewCount) {
+    interviewCount.textContent =
+      interviews;
+  }
+
+
+  if (offerCount) {
+    offerCount.textContent =
+      offers;
+  }
+
+}
+
+
+/* =========================================
+   GEMINI AI ANALYSIS
+========================================= */
+
+if (analyzeButton) {
+
+  analyzeButton.addEventListener(
+    "click",
+    analyzeJobDescription
+  );
+
+}
+
+
+async function analyzeJobDescription() {
+
+  const description =
+    jobDescription?.value.trim();
+
+
+  if (!description) {
+
+    setAIStatus(
+      "Please enter a job description.",
+      "error"
+    );
+
+    return;
+
+  }
+
+
+  if (description.length < 20) {
+
+    setAIStatus(
+      "Please enter a more detailed job description.",
+      "error"
+    );
+
+    return;
+
+  }
+
+
+  try {
+
+    setButtonLoading(
+      analyzeButton,
+      true,
+      "Analyzing..."
+    );
+
+
+    setAIStatus(
+      "Gemini AI is analyzing the job description...",
+      ""
+    );
+
+
+    const response =
+      await fetch(
+        `${API_BASE_URL}/ai/analyze`,
+        {
+
+          method: "POST",
+
+          headers: {
+            "Content-Type":
+              "application/json"
+          },
+
+          body:
+            JSON.stringify({
+              jobDescription:
+                description
+            })
+
+        }
+      );
+
+
+    const data =
+      await response.json();
+
+
+    if (!response.ok) {
+
+      throw new Error(
+        data.message ||
+        "AI analysis failed"
+      );
+
+    }
+
+
+    renderAIResult(
+      data.analysis
+    );
+
+
+    setAIStatus(
+      "Analysis completed successfully.",
+      "success"
     );
 
   } catch (error) {
-    console.error("Delete error:", error);
 
-    alert(
+    console.error(
+      "AI analysis error:",
+      error
+    );
+
+
+    setAIStatus(
       error.message ||
-      "Failed to delete application."
+      "Unable to analyze job description.",
+      "error"
     );
+
+  } finally {
+
+    setButtonLoading(
+      analyzeButton,
+      false,
+      "Analyze with AI"
+    );
+
   }
+
 }
 
 
-// =====================================
-// SEARCH + FILTER + SORT
-// =====================================
+/* =========================================
+   RENDER AI RESULT
+========================================= */
 
-function applyFiltersAndSort() {
-  let applications = [...allApplications];
+function renderAIResult(
+  analysis
+) {
 
-  const searchTerm =
-    searchInput?.value
-      .trim()
-      .toLowerCase() || "";
-
-  const selectedStatus =
-    statusFilter?.value || "All";
-
-  const sortValue =
-    sortSelect?.value || "newest";
-
-
-  // SEARCH
-  if (searchTerm) {
-    applications = applications.filter((job) => {
-      const company =
-        (job.company || "").toLowerCase();
-
-      const position =
-        (job.position || "").toLowerCase();
-
-      return (
-        company.includes(searchTerm) ||
-        position.includes(searchTerm)
-      );
-    });
-  }
-
-
-  // STATUS FILTER
-  if (selectedStatus !== "All") {
-    applications = applications.filter(
-      (job) =>
-        job.status === selectedStatus
-    );
-  }
-
-
-  // SORT
-  applications.sort((a, b) => {
-
-    if (sortValue === "newest") {
-      return getDateValue(b.createdAt) -
-        getDateValue(a.createdAt);
-    }
-
-    if (sortValue === "oldest") {
-      return getDateValue(a.createdAt) -
-        getDateValue(b.createdAt);
-    }
-
-    if (sortValue === "deadline") {
-      return getDeadlineValue(a.deadline) -
-        getDeadlineValue(b.deadline);
-    }
-
-    if (sortValue === "company") {
-      return (a.company || "").localeCompare(
-        b.company || ""
-      );
-    }
-
-    return 0;
-  });
-
-  renderApplications(applications);
-}
-
-
-// =====================================
-// RENDER APPLICATIONS
-// =====================================
-
-function renderApplications(applications) {
-  if (!jobList) return;
-
-  if (!applications.length) {
-    jobList.innerHTML = `
-      <p class="empty">
-        No matching job applications found.
-      </p>
-    `;
-
+  if (!aiResult) {
     return;
   }
 
-  jobList.innerHTML = applications
-    .map((job) => `
-      <div class="job-card">
 
-        <div class="job-info">
-
-          <h3>
-            ${escapeHTML(job.position)}
-          </h3>
-
-          <p class="company-name">
-            ${escapeHTML(job.company)}
-          </p>
-
-          ${
-            job.deadline
-              ? `
-                <p class="job-deadline">
-                  📅 Deadline:
-                  ${formatDate(job.deadline)}
-                </p>
-              `
-              : `
-                <p class="job-deadline">
-                  📅 No deadline
-                </p>
-              `
-          }
-
-        </div>
+  const skills =
+    Array.isArray(
+      analysis.requiredSkills
+    )
+      ? analysis.requiredSkills
+      : [];
 
 
-        <div class="job-actions">
+  const preferredSkills =
+    Array.isArray(
+      analysis.preferredSkills
+    )
+      ? analysis.preferredSkills
+      : [];
 
-          <span class="status">
-            ${escapeHTML(job.status || "Saved")}
-          </span>
 
-          <button
-            type="button"
-            class="edit-btn"
-            onclick="startEdit('${job.id}')"
-          >
-            ✏️ Edit
-          </button>
+  const keywords =
+    Array.isArray(
+      analysis.keywords
+    )
+      ? analysis.keywords
+      : [];
 
-          <button
-            type="button"
-            class="delete-btn"
-            onclick="deleteApplication('${job.id}')"
-          >
-            🗑️ Delete
-          </button>
 
-        </div>
+  const responsibilities =
+    Array.isArray(
+      analysis.responsibilities
+    )
+      ? analysis.responsibilities
+      : [];
 
+
+  const tips =
+    Array.isArray(
+      analysis.tips
+    )
+      ? analysis.tips
+      : [];
+
+
+  aiResult.innerHTML = `
+
+    <div class="ai-result-header">
+
+      <div class="ai-result-icon">
+        🤖
       </div>
-    `)
-    .join("");
-}
-
-
-// =====================================
-// SEARCH / FILTER / SORT EVENTS
-// =====================================
-
-if (searchInput) {
-  searchInput.addEventListener(
-    "input",
-    applyFiltersAndSort
-  );
-}
-
-if (statusFilter) {
-  statusFilter.addEventListener(
-    "change",
-    applyFiltersAndSort
-  );
-}
-
-if (sortSelect) {
-  sortSelect.addEventListener(
-    "change",
-    applyFiltersAndSort
-  );
-}
-
-
-// =====================================
-// GEMINI AI ANALYSIS
-// =====================================
-
-if (analyzeBtn) {
-  analyzeBtn.addEventListener(
-    "click",
-    async () => {
-      const description =
-        descriptionInput.value.trim();
-
-      if (!description) {
-        alert(
-          "Please enter a job description first."
-        );
-
-        descriptionInput.focus();
-        return;
-      }
-
-      try {
-        analyzeBtn.disabled = true;
-
-        analyzeBtn.textContent =
-          "🤖 Analyzing...";
-
-        if (analysisResult) {
-          analysisResult.style.display =
-            "block";
-
-          analysisResult.innerHTML = `
-            <p>
-              🤖 AI is analyzing the job description...
-            </p>
-          `;
-        }
-
-        const response = await fetch(
-          "/api/analyze-job",
-          {
-            method: "POST",
-            headers: await getAuthHeaders(),
-            body: JSON.stringify({
-              description
-            })
-          }
-        );
-
-        const data = await response.json();
-
-        if (!response.ok || !data.success) {
-          throw new Error(
-            data.message ||
-            "AI analysis failed"
-          );
-        }
-
-        displayAnalysis(data.analysis);
-
-      } catch (error) {
-        console.error("AI error:", error);
-
-        if (analysisResult) {
-          analysisResult.innerHTML = `
-            <p class="analysis-error">
-              ${escapeHTML(
-                error.message ||
-                "AI analysis failed. Please try again."
-              )}
-            </p>
-          `;
-        }
-
-      } finally {
-        analyzeBtn.disabled = false;
-
-        analyzeBtn.textContent =
-          "🤖 Analyze with AI";
-      }
-    }
-  );
-}
-
-
-// =====================================
-// DISPLAY AI ANALYSIS
-// =====================================
-
-function displayAnalysis(analysis = {}) {
-  if (!analysisResult) return;
-
-  analysisResult.style.display = "block";
-
-  analysisResult.innerHTML = `
-    <div class="analysis-header">
-
-      <span>🤖</span>
 
       <div>
-        <h3>AI Job Analysis</h3>
-
-        <p>
-          Gemini analyzed this job description
-        </p>
+        <span>AI ANALYSIS</span>
+        <h3>Job Insights</h3>
       </div>
 
     </div>
 
 
-    <div class="analysis-section">
-      <h4>Job Summary</h4>
+    <div class="ai-result-section">
+
+      <span>JOB SUMMARY</span>
 
       <p>
         ${escapeHTML(
-          analysis.summary || "Not specified"
+          analysis.jobSummary ||
+          "Not specified"
         )}
       </p>
+
     </div>
 
 
-    <div class="analysis-grid">
+    <div class="ai-result-section">
 
-      <div class="analysis-section">
-        <h4>Required Skills</h4>
+      <span>REQUIRED SKILLS</span>
 
-        ${createSkillList(
-          analysis.requiredSkills
+      <div class="result-tags">
+
+        ${
+          skills.length
+            ? skills
+                .map(
+                  skill =>
+                    `<span class="result-tag">
+                      ${escapeHTML(skill)}
+                    </span>`
+                )
+                .join("")
+            : "<span>Not specified</span>"
+        }
+
+      </div>
+
+    </div>
+
+
+    <div class="ai-result-section">
+
+      <span>PREFERRED SKILLS</span>
+
+      <div class="result-tags">
+
+        ${
+          preferredSkills.length
+            ? preferredSkills
+                .map(
+                  skill =>
+                    `<span class="result-tag">
+                      ${escapeHTML(skill)}
+                    </span>`
+                )
+                .join("")
+            : "<span>Not specified</span>"
+        }
+
+      </div>
+
+    </div>
+
+
+    <div class="ai-result-section">
+
+      <span>ATS KEYWORDS</span>
+
+      <div class="result-tags">
+
+        ${
+          keywords.length
+            ? keywords
+                .map(
+                  keyword =>
+                    `<span class="result-tag">
+                      ${escapeHTML(keyword)}
+                    </span>`
+                )
+                .join("")
+            : "<span>Not specified</span>"
+        }
+
+      </div>
+
+    </div>
+
+
+    <div class="ai-result-section">
+
+      <span>EXPERIENCE</span>
+
+      <p>
+        ${escapeHTML(
+          analysis.experience ||
+          "Not specified"
         )}
-      </div>
+      </p>
+
+    </div>
 
 
-      <div class="analysis-section">
-        <h4>Preferred Skills</h4>
+    <div class="ai-result-section">
 
-        ${createSkillList(
-          analysis.preferredSkills
+      <span>EDUCATION</span>
+
+      <p>
+        ${escapeHTML(
+          analysis.education ||
+          "Not specified"
         )}
-      </div>
+      </p>
 
     </div>
 
 
-    <div class="analysis-grid">
+    <div class="ai-result-section">
 
-      <div class="analysis-section">
-        <h4>Experience</h4>
+      <span>RESPONSIBILITIES</span>
 
-        <p>
-          ${escapeHTML(
-            analysis.experience || "Not specified"
-          )}
-        </p>
-      </div>
+      <ul>
 
+        ${
+          responsibilities.length
+            ? responsibilities
+                .map(
+                  item =>
+                    `<li>
+                      ${escapeHTML(item)}
+                    </li>`
+                )
+                .join("")
+            : "<li>Not specified</li>"
+        }
 
-      <div class="analysis-section">
-        <h4>Education</h4>
-
-        <p>
-          ${escapeHTML(
-            analysis.education || "Not specified"
-          )}
-        </p>
-      </div>
+      </ul>
 
     </div>
 
 
-    <div class="analysis-section">
-      <h4>Important Keywords</h4>
+    <div class="ai-result-section">
 
-      ${createSkillList(analysis.keywords)}
+      <span>APPLICATION TIPS</span>
+
+      <ul>
+
+        ${
+          tips.length
+            ? tips
+                .map(
+                  tip =>
+                    `<li>
+                      ${escapeHTML(tip)}
+                    </li>`
+                )
+                .join("")
+            : "<li>No tips available</li>"
+        }
+
+      </ul>
+
     </div>
 
-
-    <div class="analysis-section">
-      <h4>Recommendations</h4>
-
-      ${createRecommendationList(
-        analysis.recommendations
-      )}
-    </div>
   `;
+
 }
 
 
-// =====================================
-// CREATE SKILL TAGS
-// =====================================
+/* =========================================
+   UI HELPERS
+========================================= */
 
-function createSkillList(skills = []) {
-  if (!Array.isArray(skills) || !skills.length) {
-    return "<p>Not specified</p>";
+function showMessage(
+  message,
+  type = ""
+) {
+
+  if (!dashboardMessage) {
+    return;
   }
 
-  return `
-    <div class="skill-list">
-      ${skills
-        .map(
-          (skill) => `
-            <span class="skill-tag">
-              ${escapeHTML(skill)}
-            </span>
-          `
-        )
-        .join("")}
-    </div>
-  `;
+
+  dashboardMessage.textContent =
+    message;
+
+
+  dashboardMessage.className =
+    `dashboard-message ${type}`;
+
+
+  setTimeout(() => {
+
+    dashboardMessage.textContent =
+      "";
+
+    dashboardMessage.className =
+      "dashboard-message";
+
+  }, 4000);
+
 }
 
 
-// =====================================
-// CREATE RECOMMENDATION LIST
-// =====================================
+function setAIStatus(
+  message,
+  type = ""
+) {
 
-function createRecommendationList(items = []) {
-  if (!Array.isArray(items) || !items.length) {
-    return "<p>No recommendations available.</p>";
+  if (!aiStatus) {
+    return;
   }
 
-  return `
-    <ul class="recommendation-list">
-      ${items
-        .map(
-          (item) => `
-            <li>
-              ${escapeHTML(item)}
-            </li>
-          `
-        )
-        .join("")}
-    </ul>
-  `;
+
+  aiStatus.textContent =
+    message;
+
+
+  aiStatus.className =
+    `ai-status ${type}`;
+
 }
 
 
-// =====================================
-// UPDATE DASHBOARD STATISTICS
-// =====================================
+function setButtonLoading(
+  button,
+  loading,
+  loadingText
+) {
 
-function updateDashboard(applications) {
-  if (totalJobs) {
-    totalJobs.textContent =
-      applications.length;
+  if (!button) {
+    return;
   }
 
-  if (appliedJobs) {
-    appliedJobs.textContent =
-      applications.filter(
-        (job) => job.status === "Applied"
-      ).length;
+
+  if (loading) {
+
+    button.dataset.originalText =
+      button.textContent;
+
+    button.textContent =
+      loadingText;
+
+    button.disabled = true;
+
+  } else {
+
+    button.textContent =
+      button.dataset.originalText ||
+      "Submit";
+
+    button.disabled = false;
+
   }
 
-  if (interviewJobs) {
-    interviewJobs.textContent =
-      applications.filter(
-        (job) => job.status === "Interview"
-      ).length;
-  }
-
-  if (offerJobs) {
-    offerJobs.textContent =
-      applications.filter(
-        (job) => job.status === "Offer"
-      ).length;
-  }
 }
 
 
-// =====================================
-// DATE HELPERS
-// =====================================
+/* =========================================
+   SECURITY HELPERS
+========================================= */
 
-function getDateValue(dateValue) {
-  if (!dateValue) return 0;
+function escapeHTML(value) {
 
-  // Firestore Timestamp support
-  if (dateValue.seconds) {
-    return dateValue.seconds * 1000;
-  }
+  return String(value ?? "")
+    .replace(
+      /&/g,
+      "&amp;"
+    )
+    .replace(
+      /</g,
+      "&lt;"
+    )
+    .replace(
+      />/g,
+      "&gt;"
+    )
+    .replace(
+      /"/g,
+      "&quot;"
+    )
+    .replace(
+      /'/g,
+      "&#039;"
+    );
 
-  const date = new Date(dateValue);
-  const time = date.getTime();
-
-  return Number.isNaN(time) ? 0 : time;
 }
 
 
-function getDeadlineValue(deadline) {
-  if (!deadline) {
-    return new Date("9999-12-31").getTime();
-  }
+function escapeAttribute(value) {
 
-  const date = new Date(
-    `${deadline}T00:00:00`
-  );
+  return escapeHTML(value);
 
-  const time = date.getTime();
-
-  return Number.isNaN(time)
-    ? new Date("9999-12-31").getTime()
-    : time;
 }
 
 
-function formatDate(dateString) {
-  if (!dateString) return "";
+/* =========================================
+   STATUS NORMALIZER
+========================================= */
 
-  const date = new Date(
-    `${dateString}T00:00:00`
-  );
+function normalizeStatus(
+  status
+) {
 
-  if (Number.isNaN(date.getTime())) {
-    return String(dateString);
-  }
+  return String(
+    status || "Applied"
+  )
+    .toLowerCase()
+    .trim()
+    .replace(
+      /\s+/g,
+      "-"
+    );
 
-  return date.toLocaleDateString(
-    "en-IN",
-    {
-      day: "numeric",
-      month: "short",
-      year: "numeric"
-    }
-  );
 }
-
-
-// =====================================
-// SECURITY - ESCAPE HTML
-// =====================================
-
-function escapeHTML(value = "") {
-  return String(value)
-    .replace(/&/g, "&amp;")
-    .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;")
-    .replace(/"/g, "&quot;")
-    .replace(/'/g, "&#039;");
-}
-
-
-// =====================================
-// MAKE FUNCTIONS AVAILABLE TO HTML
-// =====================================
-
-window.startEdit = startEdit;
-window.deleteApplication = deleteApplication;

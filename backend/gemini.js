@@ -1,141 +1,63 @@
-// =====================================
-// GEMINI AI JOB DESCRIPTION ANALYSIS
-// backend/gemini.js
-// =====================================
+irequire("dotenv").config();
 
-const { GoogleGenerativeAI } = require(
-  "@google/generative-ai"
-);
+const { GoogleGenerativeAI } = require("@google/generative-ai");
 
 
-// =====================================
-// GEMINI CONFIGURATION
-// =====================================
+/* =========================================
+   GEMINI CONFIGURATION
+========================================= */
 
-if (!process.env.GEMINI_API_KEY) {
-  throw new Error(
-    "GEMINI_API_KEY is missing in environment variables."
+const apiKey = process.env.GEMINI_API_KEY;
+
+if (!apiKey) {
+  console.warn(
+    "⚠️ GEMINI_API_KEY is missing from .env"
   );
 }
 
 const genAI = new GoogleGenerativeAI(
-  process.env.GEMINI_API_KEY
+  apiKey || ""
 );
 
 
-// =====================================
-// GEMINI MODEL
-// =====================================
+/* =========================================
+   GEMINI MODEL
+========================================= */
 
-// Change the model name here if needed.
 const model = genAI.getGenerativeModel({
   model: "gemini-2.0-flash"
 });
 
 
-// =====================================
-// CLEAN JSON RESPONSE
-// =====================================
+/* =========================================
+   ANALYZE JOB DESCRIPTION
+========================================= */
 
-function cleanJsonResponse(text) {
-  if (!text) {
-    throw new Error("Empty response received from Gemini.");
-  }
+async function analyzeJobDescription(
+  jobDescription
+) {
 
-  let cleanedText = text.trim();
-
-  // Remove Markdown code block if Gemini returns:
-  // ```json
-  // { ... }
-  // ```
-  cleanedText = cleanedText
-    .replace(/^```json\s*/i, "")
-    .replace(/^```\s*/i, "")
-    .replace(/\s*```$/i, "")
-    .trim();
-
-  return cleanedText;
-}
-
-
-// =====================================
-// NORMALIZE AI RESPONSE
-// =====================================
-
-function normalizeAnalysis(data = {}) {
-  return {
-    summary:
-      typeof data.summary === "string"
-        ? data.summary
-        : "Not specified",
-
-    requiredSkills:
-      Array.isArray(data.requiredSkills)
-        ? data.requiredSkills
-        : [],
-
-    preferredSkills:
-      Array.isArray(data.preferredSkills)
-        ? data.preferredSkills
-        : [],
-
-    experience:
-      typeof data.experience === "string"
-        ? data.experience
-        : "Not specified",
-
-    education:
-      typeof data.education === "string"
-        ? data.education
-        : "Not specified",
-
-    keywords:
-      Array.isArray(data.keywords)
-        ? data.keywords
-        : [],
-
-    recommendations:
-      Array.isArray(data.recommendations)
-        ? data.recommendations
-        : []
-  };
-}
-
-
-// =====================================
-// ANALYZE JOB DESCRIPTION
-// =====================================
-
-async function analyzeJobDescription(description) {
-
-  if (
-    !description ||
-    typeof description !== "string" ||
-    description.trim().length < 20
-  ) {
+  if (!jobDescription) {
     throw new Error(
-      "Please provide a valid job description with at least 20 characters."
+      "Job description is required"
     );
   }
 
+
   const prompt = `
-You are an expert career assistant and technical recruiter.
+You are an expert AI career assistant.
 
-Analyze the following job description carefully.
+Analyze the following job description and
+return ONLY valid JSON.
 
-JOB DESCRIPTION:
-"""
-${description.trim()}
-"""
-
-Return ONLY valid JSON.
 Do not use Markdown.
-Do not add explanations before or after the JSON.
+Do not use code fences.
+Do not add explanations outside the JSON.
 
-Use exactly this structure:
+Return exactly this structure:
 
 {
-  "summary": "Short professional summary of the role",
+  "jobSummary": "Short summary of the role",
   "requiredSkills": [
     "skill 1",
     "skill 2"
@@ -144,68 +66,172 @@ Use exactly this structure:
     "skill 1",
     "skill 2"
   ],
-  "experience": "Required experience level or years",
-  "education": "Education requirements",
   "keywords": [
     "keyword 1",
     "keyword 2"
   ],
-  "recommendations": [
-    "Recommendation for the applicant",
-    "Another recommendation"
+  "experience": "Required experience",
+  "education": "Required education",
+  "responsibilities": [
+    "responsibility 1",
+    "responsibility 2"
+  ],
+  "tips": [
+    "career tip 1",
+    "career tip 2"
   ]
 }
 
-RULES:
-1. Extract only information supported by the job description.
-2. Keep skills short and specific.
-3. Put mandatory skills in requiredSkills.
-4. Put optional or nice-to-have skills in preferredSkills.
-5. If information is unavailable, use:
-   - "Not specified" for text fields.
-   - [] for array fields.
-6. Provide 3 to 6 useful recommendations when possible.
-7. Ensure the response is valid JSON.
+Important:
+- Keep the summary concise.
+- Extract technical and soft skills.
+- Identify important ATS keywords.
+- Mention experience requirements.
+- Mention education requirements.
+- Extract major responsibilities.
+- Give practical application/interview tips.
+- If something is not specified, use "Not specified".
+- Return valid JSON only.
+
+JOB DESCRIPTION:
+
+${jobDescription}
 `;
 
+
   try {
-    const result = await model.generateContent(
-      prompt
+
+    console.log(
+      "🤖 Sending job description to Gemini..."
     );
 
-    const response = result.response;
 
-    const text = response.text();
+    const result =
+      await model.generateContent(
+        prompt
+      );
 
-    const cleanedText = cleanJsonResponse(text);
 
-    const parsedData = JSON.parse(
-      cleanedText
-    );
+    const response =
+      result.response;
 
-    return normalizeAnalysis(parsedData);
+
+    let text =
+      response.text();
+
+
+    /* -----------------------------
+       CLEAN AI RESPONSE
+    ----------------------------- */
+
+    text = text
+      .trim()
+      .replace(/^```json/i, "")
+      .replace(/^```/i, "")
+      .replace(/```$/i, "")
+      .trim();
+
+
+    /* -----------------------------
+       PARSE JSON
+    ----------------------------- */
+
+    let analysis;
+
+    try {
+
+      analysis =
+        JSON.parse(text);
+
+    } catch (parseError) {
+
+      console.error(
+        "❌ Gemini returned invalid JSON:"
+      );
+
+      console.error(text);
+
+      throw new Error(
+        "Gemini returned an invalid analysis format"
+      );
+
+    }
+
+
+    /* -----------------------------
+       NORMALIZE RESPONSE
+    ----------------------------- */
+
+    return {
+
+      jobSummary:
+        analysis.jobSummary ||
+        "Not specified",
+
+      requiredSkills:
+        Array.isArray(
+          analysis.requiredSkills
+        )
+          ? analysis.requiredSkills
+          : [],
+
+      preferredSkills:
+        Array.isArray(
+          analysis.preferredSkills
+        )
+          ? analysis.preferredSkills
+          : [],
+
+      keywords:
+        Array.isArray(
+          analysis.keywords
+        )
+          ? analysis.keywords
+          : [],
+
+      experience:
+        analysis.experience ||
+        "Not specified",
+
+      education:
+        analysis.education ||
+        "Not specified",
+
+      responsibilities:
+        Array.isArray(
+          analysis.responsibilities
+        )
+          ? analysis.responsibilities
+          : [],
+
+      tips:
+        Array.isArray(
+          analysis.tips
+        )
+          ? analysis.tips
+          : []
+
+    };
 
   } catch (error) {
+
     console.error(
-      "Gemini analysis error:",
+      "❌ Gemini API Error:",
       error.message
     );
 
-    // Give a clear error if AI returned invalid JSON
-    if (error instanceof SyntaxError) {
-      throw new Error(
-        "Gemini returned an invalid analysis format. Please try again."
-      );
-    }
+    throw new Error(
+      "Unable to analyze the job description with Gemini AI"
+    );
 
-    throw error;
   }
+
 }
 
 
-// =====================================
-// EXPORT
-// =====================================
+/* =========================================
+   EXPORT
+========================================= */
 
 module.exports = {
   analyzeJobDescription

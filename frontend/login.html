@@ -8,227 +8,311 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <meta
-    name="description"
-    content="Login to AI Job Application Tracker"
-  >
+  <title>AI Job Tracker | Logic</title>
 
-  <title>Login | AI Job Application Tracker</title>
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
 
-  <link rel="stylesheet" href="auth.css">
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f7fb;
+      color: #172033;
+      min-height: 100vh;
+    }
+
+    .container {
+      width: min(1100px, 92%);
+      margin: 50px auto;
+    }
+
+    .header {
+      background: #172033;
+      color: white;
+      padding: 30px;
+      border-radius: 18px;
+      margin-bottom: 25px;
+    }
+
+    .header h1 {
+      font-size: 30px;
+      margin-bottom: 10px;
+    }
+
+    .header p {
+      color: #cbd5e1;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    .card {
+      background: white;
+      padding: 25px;
+      border-radius: 16px;
+      box-shadow: 0 8px 25px rgba(0, 0, 0, 0.06);
+    }
+
+    .card h2 {
+      margin-bottom: 15px;
+      font-size: 20px;
+    }
+
+    .card p {
+      line-height: 1.7;
+      color: #64748b;
+    }
+
+    .status {
+      display: inline-block;
+      margin-top: 15px;
+      padding: 8px 14px;
+      border-radius: 20px;
+      background: #e8f7ee;
+      color: #16803c;
+      font-size: 14px;
+      font-weight: bold;
+    }
+
+    .button {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 12px 20px;
+      background: #172033;
+      color: white;
+      text-decoration: none;
+      border-radius: 10px;
+      border: none;
+      cursor: pointer;
+    }
+
+    .button:hover {
+      opacity: 0.9;
+    }
+
+    #result {
+      margin-top: 20px;
+      padding: 15px;
+      background: #f8fafc;
+      border-radius: 10px;
+      display: none;
+    }
+
+    @media (max-width: 700px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+
+      .header h1 {
+        font-size: 24px;
+      }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- Background -->
-  <div class="auth-page">
+  <div class="container">
 
-    <!-- Left Branding Section -->
-    <section class="auth-brand">
+    <!-- HEADER -->
+    <header class="header">
 
-      <div class="brand-content">
+      <h1>
+        🤖 AI Job Application Tracker
+      </h1>
 
-        <a href="login.html" class="brand-logo">
-          🤖 AI Job Tracker
-        </a>
+      <p>
+        Application tracking and AI analysis system
+      </p>
 
-        <div class="brand-text">
-
-          <span class="brand-badge">
-            AI-Powered Career Management
-          </span>
-
-          <h1>
-            Organize Your Job Search.
-            <span>Build Your Career.</span>
-          </h1>
-
-          <p>
-            Track applications, manage deadlines,
-            monitor interviews, and analyze job
-            descriptions with AI — all in one place.
-          </p>
-
-        </div>
+    </header>
 
 
-        <!-- Features -->
-        <div class="feature-list">
+    <!-- LOGIC CARDS -->
+    <section class="grid">
 
-          <div class="feature-item">
-            <span class="feature-icon">📋</span>
+      <!-- AUTHENTICATION -->
+      <div class="card">
 
-            <div>
-              <h3>Track Applications</h3>
-              <p>
-                Keep every job application organized.
-              </p>
-            </div>
-          </div>
+        <h2>
+          🔐 Authentication
+        </h2>
 
+        <p>
+          Firebase Authentication handles user
+          registration, login and logout securely.
+        </p>
 
-          <div class="feature-item">
-            <span class="feature-icon">🤖</span>
+        <span class="status">
+          Firebase Connected
+        </span>
 
-            <div>
-              <h3>AI Job Analysis</h3>
-              <p>
-                Analyze job descriptions with Gemini AI.
-              </p>
-            </div>
-          </div>
+      </div>
 
 
-          <div class="feature-item">
-            <span class="feature-icon">📈</span>
+      <!-- APPLICATION TRACKING -->
+      <div class="card">
 
-            <div>
-              <h3>Monitor Progress</h3>
-              <p>
-                Track interviews, offers, and deadlines.
-              </p>
-            </div>
-          </div>
+        <h2>
+          📋 Job Applications
+        </h2>
 
-        </div>
+        <p>
+          Users can add, view, update and delete
+          their job applications through the backend API.
+        </p>
+
+        <span class="status">
+          API Ready
+        </span>
+
+      </div>
+
+
+      <!-- AI ANALYSIS -->
+      <div class="card">
+
+        <h2>
+          🤖 Gemini AI
+        </h2>
+
+        <p>
+          AI analyzes job descriptions and extracts
+          skills, keywords, experience and responsibilities.
+        </p>
+
+        <span class="status">
+          AI Ready
+        </span>
+
+      </div>
+
+
+      <!-- DASHBOARD -->
+      <div class="card">
+
+        <h2>
+          📊 Dashboard
+        </h2>
+
+        <p>
+          Application statistics help users track
+          applied jobs, interviews and offers.
+        </p>
+
+        <span class="status">
+          Dashboard Ready
+        </span>
 
       </div>
 
     </section>
 
 
-    <!-- Right Login Section -->
-    <section class="auth-form-section">
+    <!-- TEST BUTTON -->
+    <div class="card" style="margin-top: 20px;">
 
-      <div class="auth-card">
+      <h2>
+        ⚡ System Test
+      </h2>
 
-        <!-- Mobile Logo -->
-        <a href="login.html" class="mobile-logo">
-          🤖 AI Job Tracker
-        </a>
+      <p>
+        Check whether the backend API is running.
+      </p>
 
+      <button
+        class="button"
+        id="testButton"
+      >
+        Test Backend
+      </button>
 
-        <!-- Heading -->
-        <div class="auth-header">
+      <div id="result"></div>
 
-          <p class="auth-label">
-            WELCOME BACK
-          </p>
-
-          <h2>
-            Login to your account
-          </h2>
-
-          <p>
-            Enter your details to continue tracking
-            your job applications.
-          </p>
-
-        </div>
-
-
-        <!-- Firebase Message -->
-        <div
-          id="authMessage"
-          class="auth-message"
-          style="display: none;"
-        >
-        </div>
-
-
-        <!-- Login Form -->
-        <form id="loginForm">
-
-          <!-- Email -->
-          <div class="auth-group">
-
-            <label for="loginEmail">
-              Email Address
-            </label>
-
-            <input
-              type="email"
-              id="loginEmail"
-              placeholder="sinhaananya418@gmail.com"
-              autocomplete="email"
-              required
-            >
-
-          </div>
-
-
-          <!-- Password -->
-          <div class="auth-group">
-
-            <div class="password-label-row">
-
-              <label for="loginPassword">
-                Password
-              </label>
-
-              <a
-                href="#"
-                class="forgot-password"
-              >
-                Forgot password?
-              </a>
-
-            </div>
-
-            <input
-              type="password"
-              id="loginPassword"
-              placeholder=""
-              autocomplete="current-password"
-              required
-            >
-
-          </div>
-
-
-          <!-- Login Button -->
-          <button
-            type="submit"
-            class="auth-btn"
-          >
-            Login
-          </button>
-
-        </form>
-
-
-        <!-- Signup Link -->
-        <p class="auth-switch">
-          Don't have an account?
-          <a href="signup.html">
-            Create Account
-          </a>
-        </p>
-
-
-        <!-- Footer -->
-        <p class="auth-footer">
-          © 2026 AI Job Application Tracker
-        </p>
-
-      </div>
-
-    </section>
+    </div>
 
   </div>
 
 
-  <!-- Firebase SDK -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <!-- LOGIC -->
+  <script>
 
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    const testButton =
+      document.getElementById(
+        "testButton"
+      );
+
+    const result =
+      document.getElementById(
+        "result"
+      );
 
 
-  <!-- Firebase Config -->
-  <script src="firebase-config.js"></script>
+    testButton.addEventListener(
+      "click",
+      async () => {
 
-  <!-- Authentication JavaScript -->
-  <script src="auth.js"></script>
+        testButton.disabled = true;
+
+        testButton.textContent =
+          "Testing...";
+
+        result.style.display =
+          "block";
+
+        result.textContent =
+          "Connecting to backend...";
+
+
+        try {
+
+          const response =
+            await fetch(
+              "http://localhost:5000/api/health"
+            );
+
+
+          const data =
+            await response.json();
+
+
+          if (!response.ok) {
+            throw new Error(
+              "Backend request failed"
+            );
+          }
+
+
+          result.textContent =
+            `✅ ${data.message || "Backend is running successfully."}`;
+
+        } catch (error) {
+
+          result.textContent =
+            "❌ Backend is not running. Start it with: npm run dev";
+
+          console.error(error);
+
+        } finally {
+
+          testButton.disabled =
+            false;
+
+          testButton.textContent =
+            "Test Backend";
+
+        }
+
+      }
+    );
+
+  </script>
 
 </body>
 </html>

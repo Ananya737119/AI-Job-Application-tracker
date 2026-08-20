@@ -1,5 +1,7 @@
+
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
   <meta charset="UTF-8">
 
@@ -8,221 +10,205 @@
     content="width=device-width, initial-scale=1.0"
   >
 
-  <title>AI Job Application Tracker</title>
+  <meta
+    name="description"
+    content="AI-powered job application tracker dashboard"
+  >
+
+  <title>Dashboard | AI Job Application Tracker</title>
 
   <link rel="stylesheet" href="style.css">
 </head>
 
 <body>
 
-  <!-- ================================
+  <!-- =========================================
        NAVBAR
-  ================================= -->
-  <nav class="navbar">
+  ========================================== -->
 
-    <a href="/" class="logo">
+  <header class="navbar">
+
+    <a href="index.html" class="logo">
       🤖 AI Job Tracker
     </a>
 
-    <div class="user-menu">
+    <nav>
+      <a href="#dashboard">Dashboard</a>
+      <a href="#applications">Applications</a>
+      <a href="#add-job">Add Application</a>
+      <a href="#ai-analysis">AI Analysis</a>
+    </nav>
 
-      <div class="user-info">
+    <div class="nav-buttons">
 
-        <span
-          class="user-avatar"
-          id="userAvatar"
-        >
-          U
-        </span>
-
-        <div>
-          <strong id="userName">
-            User
-          </strong>
-
-          <small id="userEmail"></small>
-        </div>
-
-      </div>
+      <span id="userName" class="user-name">
+        User
+      </span>
 
       <button
+        type="button"
         id="logoutBtn"
         class="logout-btn"
-        type="button"
       >
         Logout
       </button>
 
     </div>
 
-  </nav>
+  </header>
 
 
-  <!-- ================================
-       MAIN CONTAINER
-  ================================= -->
-  <main class="container">
+  <!-- =========================================
+       MAIN DASHBOARD
+  ========================================== -->
 
+  <main id="dashboard">
 
-    <!-- ================================
-         HERO SECTION
-    ================================= -->
-    <section class="hero">
+    <!-- Dashboard Hero -->
+
+    <section class="dashboard-hero">
 
       <div>
-        <p class="hero-badge">
-          🤖 AI-Powered Career Management
-        </p>
+
+        <span class="dashboard-badge">
+          🚀 JOB SEARCH DASHBOARD
+        </span>
 
         <h1>
-          Track Your Job Applications
-          <span>Smarter with AI.</span>
+          Welcome back,
+          <span id="welcomeName">User</span> 👋
         </h1>
 
-        <p class="hero-text">
-          Organize job applications, monitor deadlines,
-          manage interviews, and analyze job descriptions
-          with Gemini AI.
+        <p>
+          Manage your applications, track your progress,
+          and use AI to understand job opportunities.
         </p>
 
-        <a href="#add-job" class="hero-btn">
-          + Add Application
-        </a>
-
       </div>
+
+      <a
+        href="#add-job"
+        class="primary-btn"
+      >
+        + Add Application
+      </a>
 
     </section>
 
 
-    <!-- ================================
-         DASHBOARD STATISTICS
-    ================================= -->
-    <section class="stats-section">
+    <!-- =========================================
+         STATISTICS
+    ========================================== -->
 
-      <div class="section-heading">
+    <section class="dashboard-stats">
+
+      <div class="dashboard-stat-card">
+
+        <div class="stat-icon">
+          📋
+        </div>
+
         <div>
-          <p class="section-label">
-            OVERVIEW
-          </p>
+          <span>Total Applications</span>
 
-          <h2>
-            Your Dashboard
+          <h2 id="totalApplications">
+            0
           </h2>
         </div>
+
       </div>
 
 
-      <div class="stats-grid">
+      <div class="dashboard-stat-card">
 
-        <div class="stat-card">
-          <span class="stat-icon">📋</span>
-
-          <div>
-            <p>Total Applications</p>
-            <h3 id="totalJobs">0</h3>
-          </div>
+        <div class="stat-icon">
+          💼
         </div>
 
+        <div>
+          <span>Applied</span>
 
-        <div class="stat-card">
-          <span class="stat-icon">📨</span>
-
-          <div>
-            <p>Applied</p>
-            <h3 id="appliedJobs">0</h3>
-          </div>
+          <h2 id="appliedApplications">
+            0
+          </h2>
         </div>
 
+      </div>
 
-        <div class="stat-card">
-          <span class="stat-icon">💬</span>
 
-          <div>
-            <p>Interviews</p>
-            <h3 id="interviewJobs">0</h3>
-          </div>
+      <div class="dashboard-stat-card">
+
+        <div class="stat-icon">
+          🎯
         </div>
 
+        <div>
+          <span>Interviews</span>
 
-        <div class="stat-card">
-          <span class="stat-icon">🎉</span>
+          <h2 id="interviews">
+            0
+          </h2>
+        </div>
 
-          <div>
-            <p>Offers</p>
-            <h3 id="offerJobs">0</h3>
-          </div>
+      </div>
+
+
+      <div class="dashboard-stat-card">
+
+        <div class="stat-icon">
+          🏆
+        </div>
+
+        <div>
+          <span>Offers</span>
+
+          <h2 id="offers">
+            0
+          </h2>
         </div>
 
       </div>
 
     </section>
-      <!-- ================================
-     SEARCH, FILTER & SORT
-================================= -->
-<div class="job-controls">
 
-  <!-- Search -->
-  <div class="search-box">
-    <input
-      type="text"
-      id="searchInput"
-      placeholder="Search by company or position..."
-    >
-  </div>
 
-  <!-- Status Filter -->
-  <select id="statusFilter">
-    <option value="All">All Status</option>
-    <option value="Saved">Saved</option>
-    <option value="Applied">Applied</option>
-    <option value="Interview">Interview</option>
-    <option value="Offer">Offer</option>
-    <option value="Rejected">Rejected</option>
-  </select>
+    <!-- =========================================
+         ADD APPLICATION
+    ========================================== -->
 
-  <!-- Sort -->
-  <select id="sortSelect">
-    <option value="newest">Newest First</option>
-    <option value="oldest">Oldest First</option>
-    <option value="deadline">Deadline: Nearest First</option>
-    <option value="company">Company: A-Z</option>
-  </select>
-
-</div>
-     
-    <!-- ================================
-         ADD / EDIT JOB
-    ================================= -->
     <section
-      class="job-form-section"
       id="add-job"
+      class="dashboard-section"
     >
 
       <div class="section-heading">
 
         <div>
-          <p class="section-label">
-            JOB APPLICATION
-          </p>
+          <span class="section-label">
+            APPLICATION MANAGEMENT
+          </span>
 
           <h2>
-            Add New Application
+            Add Job Application
           </h2>
 
           <p>
-            Save your job details and track your progress.
+            Save a new opportunity to your job tracker.
           </p>
         </div>
 
       </div>
 
 
-      <form id="jobForm">
+      <form
+        id="jobForm"
+        class="job-form"
+      >
 
         <div class="form-grid">
 
-
           <!-- Company -->
+
           <div class="form-group">
 
             <label for="company">
@@ -232,7 +218,9 @@
             <input
               type="text"
               id="company"
-              placeholder="Example: Google"
+              name="company"
+              placeholder="e.g. Google"
+              maxlength="100"
               required
             >
 
@@ -240,6 +228,7 @@
 
 
           <!-- Position -->
+
           <div class="form-group">
 
             <label for="position">
@@ -249,40 +238,83 @@
             <input
               type="text"
               id="position"
-              placeholder="Example: Software Engineer"
+              name="position"
+              placeholder="e.g. Frontend Developer"
+              maxlength="100"
               required
             >
 
           </div>
 
 
-          <!-- Deadline -->
+          <!-- Location -->
+
           <div class="form-group">
 
-            <label for="deadline">
-              Application Deadline
+            <label for="location">
+              Location
             </label>
 
             <input
-              type="date"
-              id="deadline"
+              type="text"
+              id="location"
+              name="location"
+              placeholder="e.g. Bengaluru / Remote"
             >
 
           </div>
 
 
+          <!-- Job Type -->
+
+          <div class="form-group">
+
+            <label for="jobType">
+              Job Type
+            </label>
+
+            <select
+              id="jobType"
+              name="jobType"
+            >
+
+              <option value="Full-time">
+                Full-time
+              </option>
+
+              <option value="Part-time">
+                Part-time
+              </option>
+
+              <option value="Internship">
+                Internship
+              </option>
+
+              <option value="Contract">
+                Contract
+              </option>
+
+              <option value="Remote">
+                Remote
+              </option>
+
+            </select>
+
+          </div>
+
+
           <!-- Status -->
+
           <div class="form-group">
 
             <label for="status">
               Application Status
             </label>
 
-            <select id="status">
-
-              <option value="Saved">
-                Saved
-              </option>
+            <select
+              id="status"
+              name="status"
+            >
 
               <option value="Applied">
                 Applied
@@ -296,6 +328,10 @@
                 Offer
               </option>
 
+              <option value="Pending">
+                Pending
+              </option>
+
               <option value="Rejected">
                 Rejected
               </option>
@@ -305,135 +341,1433 @@
           </div>
 
 
-          <!-- Job Description -->
-          <div class="form-group full">
+          <!-- Application Date -->
 
-            <label for="description">
-              Job Description
+          <div class="form-group">
+
+            <label for="applicationDate">
+              Application Date
+            </label>
+
+            <input
+              type="date"
+              id="applicationDate"
+              name="applicationDate"
+            >
+
+          </div>
+
+
+          <!-- Job URL -->
+
+          <div class="form-group full-width">
+
+            <label for="jobUrl">
+              Job URL
+            </label>
+
+            <input
+              type="url"
+              id="jobUrl"
+              name="jobUrl"
+              placeholder="https://company.com/jobs/..."
+            >
+
+          </div>
+
+
+          <!-- Notes -->
+
+          <div class="form-group full-width">
+
+            <label for="notes">
+              Notes
             </label>
 
             <textarea
-              id="description"
-              rows="7"
-              placeholder="Paste the complete job description here..."
+              id="notes"
+              name="notes"
+              rows="4"
+              placeholder="Add interview notes, recruiter details, deadlines..."
             ></textarea>
-
-
-            <button
-              type="button"
-              id="analyzeBtn"
-              class="analyze-btn"
-            >
-              🤖 Analyze with AI
-            </button>
 
           </div>
 
         </div>
 
 
-        <!-- Form Submit -->
         <div class="form-actions">
 
           <button
+            type="reset"
+            class="secondary-btn"
+          >
+            Clear
+          </button>
+
+          <button
             type="submit"
-            class="submit-btn"
+            class="primary-btn"
+            id="saveJobBtn"
           >
             Save Application
           </button>
 
         </div>
 
+        <div
+          id="jobMessage"
+          class="dashboard-message"
+        ></div>
+
       </form>
 
     </section>
 
 
-    <!-- ================================
-         AI ANALYSIS RESULT
-    ================================= -->
+    <!-- =========================================
+         APPLICATIONS
+    ========================================== -->
+
     <section
-      id="analysisResult"
-      class="analysis-result"
-      style="display: none;"
+      id="applications"
+      class="dashboard-section"
     >
-    </section>
-
-
-    <!-- ================================
-         APPLICATION LIST
-    ================================= -->
-    <section class="applications-section">
 
       <div class="section-heading">
 
         <div>
-          <p class="section-label">
-            APPLICATIONS
-          </p>
+
+          <span class="section-label">
+            JOB APPLICATIONS
+          </span>
 
           <h2>
-            Your Job Applications
+            Your Applications
           </h2>
 
           <p>
-            View, edit, and manage all your saved applications.
+            Keep track of every opportunity in one place.
           </p>
+
+        </div>
+
+        <button
+          type="button"
+          id="refreshJobsBtn"
+          class="secondary-btn"
+        >
+          ↻ Refresh
+        </button>
+
+      </div>
+
+
+      <div class="applications-table-wrapper">
+
+        <table class="applications-table">
+
+          <thead>
+
+            <tr>
+
+              <th>Company</th>
+              <th>Position</th>
+              <th>Location</th>
+              <th>Type</th>
+              <th>Status</th>
+              <th>Date</th>
+              <th>Action</th>
+
+            </tr>
+
+          </thead>
+
+          <tbody id="applicationsTableBody">
+
+            <tr>
+
+              <td colspan="7">
+                Loading applications...
+              </td>
+
+            </tr>
+
+          </tbody>
+
+        </table>
+
+      </div>
+
+    </section>
+
+
+    <!-- =========================================
+         AI ANALYSIS
+    ========================================== -->
+
+    <section
+      id="ai-analysis"
+      class="dashboard-section ai-dashboard"
+    >
+
+      <div class="section-heading">
+
+        <div>
+
+          <span class="section-label">
+            GEMINI AI
+          </span>
+
+          <h2>
+            AI Job Description Analysis 🤖
+          </h2>
+
+          <p>
+            Paste a job description and discover
+            skills, keywords, experience requirements,
+            and career tips.
+          </p>
+
         </div>
 
       </div>
 
 
-      <!-- Job List -->
-      <div
-        id="jobList"
-        class="job-list"
-      >
+      <div class="ai-dashboard-grid">
 
-        <p class="empty">
-          Loading applications...
-        </p>
+        <!-- Input -->
+
+        <div class="ai-input-card">
+
+          <label for="jobDescription">
+            Job Description
+          </label>
+
+          <textarea
+            id="jobDescription"
+            rows="15"
+            placeholder="Paste the complete job description here..."
+          ></textarea>
+
+
+          <div class="ai-actions">
+
+            <button
+              type="button"
+              id="analyzeBtn"
+              class="primary-btn"
+            >
+              🤖 Analyze with AI
+            </button>
+
+            <span
+              id="aiStatus"
+              class="ai-status"
+            ></span>
+
+          </div>
+
+        </div>
+
+
+        <!-- Result -->
+
+        <div
+          id="aiResult"
+          class="ai-result-card"
+        >
+
+          <div class="ai-result-header">
+
+            <div class="ai-result-icon">
+              ✨
+            </div>
+
+            <div>
+
+              <span>
+                AI INSIGHTS
+              </span>
+
+              <h3>
+                Your Analysis
+              </h3>
+
+            </div>
+
+          </div>
+
+
+          <div class="ai-placeholder">
+
+            <div>
+              🤖
+            </div>
+
+            <h3>
+              Ready to Analyze
+            </h3>
+
+            <p>
+              Paste a job description on the left
+              and click "Analyze with AI".
+            </p>
+
+          </div>
+
+        </div>
 
       </div>
 
     </section>
 
 
-    <!-- ================================
-         FOOTER
-    ================================= -->
-    <footer class="footer">
-
-      <p>
-        © 2026 AI Job Application Tracker.
-        Built with ❤️ and Gemini AI.
-      </p>
-
-    </footer>
-
   </main>
 
 
-  <!-- ================================
-       FIREBASE SDK
-  ================================= -->
+  <!-- =========================================
+       FOOTER
+  ========================================== -->
 
-  <!-- Firebase App -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
+  <footer>
 
-  <!-- Firebase Authentication -->
-  <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-auth-compat.js"></script>
+    <div class="footer-logo">
+      🤖 AI Job Application Tracker
+    </div>
+
+    <p>
+      © 2026 AI Job Application Tracker.
+      Built with ❤️ by Ananya Sinha.
+    </p>
+
+  </footer>
 
 
-  <!-- ================================
-       PROJECT JAVASCRIPT
-  ================================= -->
+  <!-- =========================================
+       APPLICATION SCRIPT
+  ========================================== -->
 
-  <!-- Firebase Configuration -->
-  <script src="firebase-config.js"></script>
+  <script type="module">
 
-  <!-- Dashboard Application -->
-  <script src="app.js"></script>
+    import {
+      auth,
+      onAuthStateChanged,
+      signOut
+    } from "./firebase-config.js";
 
+
+    const API_URL =
+      "http://localhost:5000/api";
+
+
+    /* =========================================
+       ELEMENTS
+    ========================================== */
+
+    const userName =
+      document.getElementById("userName");
+
+    const welcomeName =
+      document.getElementById("welcomeName");
+
+    const logoutBtn =
+      document.getElementById("logoutBtn");
+
+    const jobForm =
+      document.getElementById("jobForm");
+
+    const jobMessage =
+      document.getElementById("jobMessage");
+
+    const saveJobBtn =
+      document.getElementById("saveJobBtn");
+
+    const refreshJobsBtn =
+      document.getElementById("refreshJobsBtn");
+
+    const applicationsTableBody =
+      document.getElementById(
+        "applicationsTableBody"
+      );
+
+    const totalApplications =
+      document.getElementById(
+        "totalApplications"
+      );
+
+    const appliedApplications =
+      document.getElementById(
+        "appliedApplications"
+      );
+
+    const interviews =
+      document.getElementById("interviews");
+
+    const offers =
+      document.getElementById("offers");
+
+    const analyzeBtn =
+      document.getElementById("analyzeBtn");
+
+    const jobDescription =
+      document.getElementById(
+        "jobDescription"
+      );
+
+    const aiStatus =
+      document.getElementById("aiStatus");
+
+    const aiResult =
+      document.getElementById("aiResult");
+
+
+    let currentUser = null;
+
+
+    /* =========================================
+       AUTHENTICATION
+    ========================================== */
+
+    onAuthStateChanged(
+      auth,
+      async (user) => {
+
+        if (!user) {
+
+          window.location.href =
+            "login.html";
+
+          return;
+
+        }
+
+
+        currentUser = user;
+
+
+        const displayName =
+          user.displayName ||
+          user.email?.split("@")[0] ||
+          "User";
+
+
+        userName.textContent =
+          displayName;
+
+        welcomeName.textContent =
+          displayName;
+
+
+        await loadApplications();
+
+      }
+    );
+
+
+    /* =========================================
+       LOGOUT
+    ========================================== */
+
+    logoutBtn.addEventListener(
+      "click",
+      async () => {
+
+        try {
+
+          logoutBtn.disabled = true;
+
+          logoutBtn.textContent =
+            "Logging out...";
+
+
+          await signOut(auth);
+
+
+          window.location.href =
+            "login.html";
+
+        } catch (error) {
+
+          console.error(
+            "Logout error:",
+            error
+          );
+
+          logoutBtn.disabled = false;
+
+          logoutBtn.textContent =
+            "Logout";
+
+        }
+
+      }
+    );
+
+
+    /* =========================================
+       LOAD APPLICATIONS
+    ========================================== */
+
+    async function loadApplications() {
+
+      if (!currentUser) return;
+
+
+      applicationsTableBody.innerHTML = `
+        <tr>
+          <td colspan="7">
+            Loading applications...
+          </td>
+        </tr>
+      `;
+
+
+      try {
+
+        const response =
+          await fetch(
+            `${API_URL}/jobs?userId=${encodeURIComponent(
+              currentUser.uid
+            )}`
+          );
+
+
+        const data =
+          await response.json();
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            data.message ||
+            "Failed to load applications"
+          );
+
+        }
+
+
+        const jobs =
+          data.jobs || [];
+
+
+        updateStatistics(jobs);
+
+        renderApplications(jobs);
+
+
+      } catch (error) {
+
+        console.error(
+          "Load applications error:",
+          error
+        );
+
+
+        applicationsTableBody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              Unable to load applications.
+              Make sure your backend server is running.
+            </td>
+          </tr>
+        `;
+
+      }
+
+    }
+
+
+    /* =========================================
+       STATISTICS
+    ========================================== */
+
+    function updateStatistics(jobs) {
+
+      totalApplications.textContent =
+        jobs.length;
+
+
+      appliedApplications.textContent =
+        jobs.filter(
+          job => job.status === "Applied"
+        ).length;
+
+
+      interviews.textContent =
+        jobs.filter(
+          job => job.status === "Interview"
+        ).length;
+
+
+      offers.textContent =
+        jobs.filter(
+          job => job.status === "Offer"
+        ).length;
+
+    }
+
+
+    /* =========================================
+       RENDER APPLICATIONS
+    ========================================== */
+
+    function renderApplications(jobs) {
+
+      applicationsTableBody.innerHTML = "";
+
+
+      if (!jobs.length) {
+
+        applicationsTableBody.innerHTML = `
+          <tr>
+            <td colspan="7">
+              <div class="empty-state">
+                <div>📋</div>
+                <h3>No applications yet</h3>
+                <p>
+                  Add your first job application above.
+                </p>
+              </div>
+            </td>
+          </tr>
+        `;
+
+        return;
+
+      }
+
+
+      jobs.forEach(job => {
+
+        const row =
+          document.createElement("tr");
+
+
+        const statusClass =
+          getStatusClass(job.status);
+
+
+        const date =
+          job.applicationDate
+            ? new Date(
+                job.applicationDate
+              ).toLocaleDateString()
+            : "—";
+
+
+        row.innerHTML = `
+
+          <td>
+            <strong>
+              ${escapeHTML(job.company)}
+            </strong>
+          </td>
+
+          <td>
+            ${escapeHTML(job.position)}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              job.location || "—"
+            )}
+          </td>
+
+          <td>
+            ${escapeHTML(
+              job.jobType || "—"
+            )}
+          </td>
+
+          <td>
+            <span class="status ${statusClass}">
+              ${escapeHTML(
+                job.status || "Pending"
+              )}
+            </span>
+          </td>
+
+          <td>
+            ${date}
+          </td>
+
+          <td>
+
+            <div class="table-actions">
+
+              ${
+                job.jobUrl
+                  ? `
+                    <a
+                      href="${escapeAttribute(
+                        job.jobUrl
+                      )}"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      class="view-btn"
+                    >
+                      View
+                    </a>
+                  `
+                  : ""
+              }
+
+              <button
+                type="button"
+                class="delete-btn"
+                data-id="${escapeAttribute(
+                  job._id
+                )}"
+              >
+                Delete
+              </button>
+
+            </div>
+
+          </td>
+
+        `;
+
+
+        applicationsTableBody.appendChild(
+          row
+        );
+
+      });
+
+
+      document
+        .querySelectorAll(".delete-btn")
+        .forEach(button => {
+
+          button.addEventListener(
+            "click",
+            () => {
+
+              deleteApplication(
+                button.dataset.id
+              );
+
+            }
+          );
+
+        });
+
+    }
+
+
+    /* =========================================
+       ADD APPLICATION
+    ========================================== */
+
+    jobForm.addEventListener(
+      "submit",
+      async event => {
+
+        event.preventDefault();
+
+
+        if (!currentUser) return;
+
+
+        saveJobBtn.disabled = true;
+
+        saveJobBtn.textContent =
+          "Saving...";
+
+
+        const formData =
+          new FormData(jobForm);
+
+
+        const application = {
+
+          userId:
+            currentUser.uid,
+
+          company:
+            formData.get("company").trim(),
+
+          position:
+            formData.get("position").trim(),
+
+          location:
+            formData.get("location").trim(),
+
+          jobType:
+            formData.get("jobType"),
+
+          status:
+            formData.get("status"),
+
+          applicationDate:
+            formData.get(
+              "applicationDate"
+            ) || undefined,
+
+          jobUrl:
+            formData.get("jobUrl").trim(),
+
+          notes:
+            formData.get("notes").trim()
+
+        };
+
+
+        try {
+
+          const response =
+            await fetch(
+              `${API_URL}/jobs`,
+              {
+
+                method: "POST",
+
+                headers: {
+                  "Content-Type":
+                    "application/json"
+                },
+
+                body:
+                  JSON.stringify(
+                    application
+                  )
+
+              }
+            );
+
+
+          const data =
+            await response.json();
+
+
+          if (!response.ok) {
+
+            throw new Error(
+              data.message ||
+              "Failed to save application"
+            );
+
+          }
+
+
+          showJobMessage(
+            "Application saved successfully! 🎉",
+            "success"
+          );
+
+
+          jobForm.reset();
+
+          setTodayDate();
+
+
+          await loadApplications();
+
+
+        } catch (error) {
+
+          console.error(
+            "Save application error:",
+            error
+          );
+
+
+          showJobMessage(
+            error.message,
+            "error"
+          );
+
+        } finally {
+
+          saveJobBtn.disabled = false;
+
+          saveJobBtn.textContent =
+            "Save Application";
+
+        }
+
+      }
+    );
+
+
+    /* =========================================
+       DELETE APPLICATION
+    ========================================== */
+
+    async function deleteApplication(
+      jobId
+    ) {
+
+      const confirmed =
+        confirm(
+          "Are you sure you want to delete this application?"
+        );
+
+
+      if (!confirmed) return;
+
+
+      try {
+
+        const response =
+          await fetch(
+            `${API_URL}/jobs/${jobId}`,
+            {
+              method: "DELETE"
+            }
+          );
+
+
+        const data =
+          await response.json();
+
+
+        if (!response.ok) {
+
+          throw new Error(
+            data.message ||
+            "Failed to delete application"
+          );
+
+        }
+
+
+        await loadApplications();
+
+
+      } catch (error) {
+
+        console.error(
+          "Delete error:",
+          error
+        );
+
+        alert(
+          error.message
+        );
+
+      }
+
+    }
+
+
+    /* =========================================
+       REFRESH
+    ========================================== */
+
+    refreshJobsBtn.addEventListener(
+      "click",
+      async () => {
+
+        refreshJobsBtn.disabled = true;
+
+        refreshJobsBtn.textContent =
+          "Refreshing...";
+
+
+        await loadApplications();
+
+
+        refreshJobsBtn.disabled = false;
+
+        refreshJobsBtn.textContent =
+          "↻ Refresh";
+
+      }
+    );
+
+
+    /* =========================================
+       AI ANALYSIS
+    ========================================== */
+
+    analyzeBtn.addEventListener(
+      "click",
+      async () => {
+
+        const description =
+          jobDescription.value.trim();
+
+
+        if (description.length < 20) {
+
+          aiStatus.textContent =
+            "Please enter at least 20 characters.";
+
+          aiStatus.className =
+            "ai-status error";
+
+          return;
+
+        }
+
+
+        analyzeBtn.disabled = true;
+
+        analyzeBtn.textContent =
+          "🤖 Analyzing...";
+
+
+        aiStatus.textContent =
+          "Gemini AI is analyzing the job...";
+
+        aiStatus.className =
+          "ai-status";
+
+
+        try {
+
+          const response =
+            await fetch(
+              `${API_URL}/ai/analyze`,
+              {
+
+                method: "POST",
+
+                headers: {
+                  "Content-Type":
+                    "application/json"
+                },
+
+                body:
+                  JSON.stringify({
+                    jobDescription:
+                      description
+                  })
+
+              }
+            );
+
+
+          const data =
+            await response.json();
+
+
+          if (!response.ok) {
+
+            throw new Error(
+              data.message ||
+              "AI analysis failed"
+            );
+
+          }
+
+
+          displayAIResult(
+            data.analysis
+          );
+
+
+          aiStatus.textContent =
+            "Analysis completed successfully.";
+
+          aiStatus.className =
+            "ai-status success";
+
+
+        } catch (error) {
+
+          console.error(
+            "AI analysis error:",
+            error
+          );
+
+
+          aiStatus.textContent =
+            error.message;
+
+          aiStatus.className =
+            "ai-status error";
+
+        } finally {
+
+          analyzeBtn.disabled = false;
+
+          analyzeBtn.textContent =
+            "🤖 Analyze with AI";
+
+        }
+
+      }
+    );
+
+
+    /* =========================================
+       DISPLAY AI RESULT
+    ========================================== */
+
+    function displayAIResult(
+      analysis
+    ) {
+
+      const skills =
+        analysis?.requiredSkills || [];
+
+      const preferredSkills =
+        analysis?.preferredSkills || [];
+
+      const keywords =
+        analysis?.keywords || [];
+
+      const responsibilities =
+        analysis?.responsibilities || [];
+
+      const tips =
+        analysis?.tips || [];
+
+
+      aiResult.innerHTML = `
+
+        <div class="ai-result-header">
+
+          <div class="ai-result-icon">
+            ✨
+          </div>
+
+          <div>
+
+            <span>
+              GEMINI AI INSIGHTS
+            </span>
+
+            <h3>
+              Job Analysis
+            </h3>
+
+          </div>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            JOB SUMMARY
+          </span>
+
+          <p>
+            ${escapeHTML(
+              analysis?.jobSummary ||
+              "No summary available."
+            )}
+          </p>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            REQUIRED SKILLS
+          </span>
+
+          <div class="result-tags">
+
+            ${
+              createTags(
+                skills
+              )
+            }
+
+          </div>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            PREFERRED SKILLS
+          </span>
+
+          <div class="result-tags">
+
+            ${
+              createTags(
+                preferredSkills
+              )
+            }
+
+          </div>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            KEYWORDS
+          </span>
+
+          <div class="result-tags">
+
+            ${
+              createTags(
+                keywords
+              )
+            }
+
+          </div>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            EXPERIENCE
+          </span>
+
+          <p>
+            ${escapeHTML(
+              analysis?.experience ||
+              "Not specified"
+            )}
+          </p>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            EDUCATION
+          </span>
+
+          <p>
+            ${escapeHTML(
+              analysis?.education ||
+              "Not specified"
+            )}
+          </p>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            RESPONSIBILITIES
+          </span>
+
+          <ul>
+
+            ${
+              responsibilities.length
+                ? responsibilities
+                    .map(
+                      item =>
+                        `<li>${escapeHTML(
+                          item
+                        )}</li>`
+                    )
+                    .join("")
+                : "<li>Not specified</li>"
+            }
+
+          </ul>
+
+        </div>
+
+
+        <div class="ai-result-section">
+
+          <span>
+            AI CAREER TIPS
+          </span>
+
+          <ul>
+
+            ${
+              tips.length
+                ? tips
+                    .map(
+                      tip =>
+                        `<li>${escapeHTML(
+                          tip
+                        )}</li>`
+                    )
+                    .join("")
+                : "<li>No additional tips available.</li>"
+            }
+
+          </ul>
+
+        </div>
+
+      `;
+
+    }
+
+
+    /* =========================================
+       CREATE RESULT TAGS
+    ========================================== */
+
+    function createTags(
+      items
+    ) {
+
+      if (!items.length) {
+
+        return `
+          <span class="result-tag">
+            None found
+          </span>
+        `;
+
+      }
+
+
+      return items
+        .map(
+          item => `
+            <span class="result-tag">
+              ${escapeHTML(item)}
+            </span>
+          `
+        )
+        .join("");
+
+    }
+
+
+    /* =========================================
+       STATUS CLASS
+    ========================================== */
+
+    function getStatusClass(
+      status
+    ) {
+
+      switch (status) {
+
+        case "Interview":
+          return "interview";
+
+        case "Offer":
+          return "offer";
+
+        case "Rejected":
+          return "rejected";
+
+        case "Pending":
+          return "pending";
+
+        default:
+          return "applied";
+
+      }
+
+    }
+
+
+    /* =========================================
+       MESSAGE
+    ========================================== */
+
+    function showJobMessage(
+      text,
+      type
+    ) {
+
+      jobMessage.textContent =
+        text;
+
+      jobMessage.className =
+        `dashboard-message ${type}`;
+
+    }
+
+
+    /* =========================================
+       TODAY DATE
+    ========================================== */
+
+    function setTodayDate() {
+
+      const dateInput =
+        document.getElementById(
+          "applicationDate"
+        );
+
+
+      if (!dateInput) return;
+
+
+      const today =
+        new Date()
+          .toISOString()
+          .split("T")[0];
+
+
+      dateInput.value =
+        today;
+
+    }
+
+
+    setTodayDate();
+
+
+    /* =========================================
+       HTML SECURITY
+    ========================================== */
+
+    function escapeHTML(
+      value
+    ) {
+
+      return String(
+        value ?? ""
+      )
+        .replace(
+          /&/g,
+          "&amp;"
+        )
+        .replace(
+          /</g,
+          "&lt;"
+        )
+        .replace(
+          />/g,
+          "&gt;"
+        )
+        .replace(
+          /"/g,
+          "&quot;"
+        )
+        .replace(
+          /'/g,
+          "&#039;"
+        );
+
+    }
+
+
+    function escapeAttribute(
+      value
+    ) {
+
+      return escapeHTML(
+        value
+      );
+
+    }
+
+  </script>
+    <script
+  type="module"
+  src="firebase-config.js">
+</script>
+
+<script
+  type="module"
+  src="app.js">
+</script>
 </body>
+
 </html>
+

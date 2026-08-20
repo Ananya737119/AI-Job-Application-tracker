@@ -1,7 +1,7 @@
 {
   "name": "ai-job-application-tracker",
   "version": "1.0.0",
-  "description": "An AI-powered job application tracker built with Node.js, Express, Firebase, Firestore, and Gemini AI.",
+  "description": "AI-powered job application tracker with Firebase Authentication and Gemini AI job analysis.",
   "main": "backend/server.js",
   "scripts": {
     "start": "node backend/server.js",
@@ -11,23 +11,23 @@
     "ai",
     "job-tracker",
     "job-application",
+    "gemini-ai",
     "firebase",
-    "firestore",
-    "gemini",
-    "express",
-    "google-cloud"
+    "career",
+    "javascript",
+    "nodejs",
+    "express"
   ],
   "author": "Ananya Sinha",
   "license": "MIT",
   "dependencies": {
-    "@google/generative-ai": "^0.21.0",
+    "@google/generative-ai": "^0.24.1",
     "cors": "^2.8.5",
-    "dotenv": "^16.4.5",
-    "express": "^4.21.2",
-    "firebase": "^12.17.1",
-    "firebase-admin": "^13.0.1"
+    "dotenv": "^16.6.1",
+    "express": "^5.1.0",
+    "firebase-admin": "^13.4.0"
   },
   "devDependencies": {
-    "nodemon": "^3.1.7"
+    "nodemon": "^3.1.10"
   }
 }

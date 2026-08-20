@@ -1,42 +1,115 @@
-// frontend/firebase.js
+require("dotenv").config();
 
-import { initializeApp } from "https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
+const admin = require("firebase-admin");
 
-import {
-  getAuth,
-  GoogleAuthProvider,
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
+/* =========================================
+   CHECK REQUIRED ENV VARIABLES
+========================================= */
 
-import {
-  getFirestore,
-} from "https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore.js";
+const requiredVariables = [
+  "FIREBASE_PROJECT_ID",
+  "FIREBASE_CLIENT_EMAIL",
+  "FIREBASE_PRIVATE_KEY"
+];
 
-// Your Firebase configuration
-const firebaseConfig = {
-  apiKey: "YOUR_API_KEY",
-  authDomain: "YOUR_PROJECT_ID.firebaseapp.com",
-  projectId: "YOUR_PROJECT_ID",
-  storageBucket: "YOUR_PROJECT_ID.appspot.com",
-  messagingSenderId: "YOUR_MESSAGING_SENDER_ID",
-  appId: "YOUR_APP_ID",
-};
+const missingVariables =
+  requiredVariables.filter(
+    (variable) => !process.env[variable]
+  );
 
-// Initialize Firebase
-const app = initializeApp(firebaseConfig);
+if (missingVariables.length > 0) {
 
-// Initialize Firebase Authentication
-const auth = getAuth(app);
+  console.error(
+    "❌ Missing Firebase environment variables:"
+  );
 
-// Initialize Firestore
-const db = getFirestore(app);
+  console.error(
+    missingVariables.join(", ")
+  );
 
-// Google Authentication Provider
-const googleProvider = new GoogleAuthProvider();
+  throw new Error(
+    "Firebase configuration is incomplete"
+  );
+}
 
-// Export Firebase services
-export {
-  app,
-  auth,
+
+/* =========================================
+   PREVENT DUPLICATE INITIALIZATION
+========================================= */
+
+if (!admin.apps.length) {
+
+  try {
+
+    /*
+      Important:
+      Firebase private key often contains
+      escaped \\n characters inside .env.
+
+      Convert them back to real new lines.
+    */
+
+    const privateKey =
+      process.env.FIREBASE_PRIVATE_KEY
+        .replace(/\\n/g, "\n");
+
+
+    admin.initializeApp({
+
+      credential:
+        admin.credential.cert({
+
+          projectId:
+            process.env.FIREBASE_PROJECT_ID,
+
+          clientEmail:
+            process.env.FIREBASE_CLIENT_EMAIL,
+
+          privateKey:
+            privateKey
+
+        })
+
+    });
+
+
+    console.log(
+      "✅ Firebase Admin initialized successfully"
+    );
+
+  } catch (error) {
+
+    console.error(
+      "❌ Firebase Admin initialization failed:"
+    );
+
+    console.error(
+      error.message
+    );
+
+    throw error;
+  }
+
+}
+
+
+/* =========================================
+   FIREBASE SERVICES
+========================================= */
+
+const db =
+  admin.firestore();
+
+const auth =
+  admin.auth();
+
+
+/* =========================================
+   EXPORT
+========================================= */
+
+module.exports = {
+  admin,
   db,
-  googleProvider,
+  auth
 };
