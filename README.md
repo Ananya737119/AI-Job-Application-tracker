@@ -1,17 +1,11 @@
-<<<<<<< HEAD
-<<<<<<< HEAD
+
 # AI-Job-Application-tracker
-# AI Job Application Tracker  A smart web application to track job applications, manage application status, and analyze job descriptions using AI. Built with HTML, CSS, JavaScript, Node.js, MongoDB, Firebase, and Gemini AI.
-=======
+AI Job Application Tracker  A smart web application to track job applications, manage application status, and analyze job descriptions using AI. Built with HTML, CSS, JavaScript, Node.js, MongoDB, Firebase, and Gemini AI.
 
-
-=======
->>>>>>> a9129f6 (Add AI Job Application Tracker)
 # 🤖 AI Job Application Tracker
 
 An **AI-powered Job Application Management System** that helps users track job applications, manage interviews, monitor application status, and analyze job descriptions using **Gemini AI**.
 
----
 
 ## 🚀 Features
 
@@ -26,7 +20,7 @@ An **AI-powered Job Application Management System** that helps users track job a
 * 🔒 Secure environment configuration
 * ⚡ REST API-based backend
 
----
+
 
 ## 🛠️ Tech Stack
 
@@ -45,11 +39,11 @@ An **AI-powered Job Application Management System** that helps users track job a
 * Gemini AI
 * REST API
 
----
+
 
 ## 📁 Project Structure
 
-```text
+
 AI-Job-Application-Tracker/
 │
 ├── frontend/
@@ -77,31 +71,31 @@ AI-Job-Application-Tracker/
 ├── .gitignore
 ├── package.json
 └── README.md
-```
 
----
+
+
 
 ## ⚙️ Installation & Setup
 
 ### 1. Clone the Repository
 
-```bash
+
 git clone https://github.com/your-username/AI-Job-Application-Tracker.git
-```
+
 
 ### 2. Navigate to the Project
 
-```bash
+
 cd AI-Job-Application-Tracker
-```
+
 
 ### 3. Install Dependencies
 
-```bash
-npm install
-```
 
----
+npm install
+
+
+
 
 ## 🔥 Firebase Configuration
 
@@ -112,13 +106,13 @@ npm install
 5. Create a Firebase Web App.
 6. Add your Firebase configuration to:
 
-```text
+
 frontend/firebase-config.js
-```
+
 
 7. Configure Firebase Admin SDK credentials for the backend.
 
----
+
 
 ## 🤖 Gemini AI Configuration
 
@@ -126,54 +120,54 @@ Create a Gemini API key and configure it in your `.env` file.
 
 Example:
 
-```env
+env
 PORT=5000
 GEMINI_API_KEY=your_gemini_api_key
 
 FIREBASE_PROJECT_ID=your_project_id
 FIREBASE_CLIENT_EMAIL=your_client_email
 FIREBASE_PRIVATE_KEY="your_private_key"
-```
+
 
 > ⚠️ Never publish API keys, Firebase private keys, or `.env` files on GitHub.
 
----
+
 
 ## 🔒 Environment Security
 
 Add the following to `.gitignore`:
 
-```text
+text
 node_modules/
 .env
 serviceAccountKey.json
-```
+
 
 This prevents sensitive credentials from being accidentally committed to GitHub.
 
----
+
 
 ## ▶️ Run the Application
 
 Start the development server with:
 
-```bash
+
 npm run dev
-```
+
 
 Or run the backend directly:
 
-```bash
+
 node backend/server.js
-```
+
 
 The application will be available at:
 
-```text
-http://localhost:5000
-```
 
----
+http://localhost:5000
+
+
+
 
 ## 🧠 Gemini AI Job Analysis
 
@@ -188,7 +182,7 @@ The AI module analyzes job descriptions and can help identify:
 
 ### Example Workflow
 
-```text
+text
 Job Description
        ↓
 Gemini AI Analysis
@@ -200,9 +194,9 @@ Extract ATS Keywords
 Analyze Requirements
        ↓
 Display Results
-```
 
----
+
+
 
 ## 📊 Application Tracking
 
@@ -217,11 +211,11 @@ Users can manage applications through different stages:
 | 🔴 Rejected     | Application rejected          |
 | ⚪ Withdrawn     | Application withdrawn         |
 
----
+
 
 ## 🔄 Application Workflow
 
-```text
+text
 User
  │
  ▼
@@ -245,7 +239,7 @@ Dashboard
           │
           ▼
    Skills + ATS Keywords
-```
+
 
 ## 📸 Screenshots
 
@@ -265,7 +259,7 @@ Dashboard
 * 🔗 LinkedIn integration
 * 📱 Progressive Web App support
 
----
+
 
 ## 🧪 Development
 
@@ -279,7 +273,7 @@ Recommended development tools:
 * Firebase
 * Gemini AI
 
----
+
 
 ## 🔐 Security Best Practices
 
@@ -307,19 +301,17 @@ Interested in:
 * C++
 * Software Development
 
----
 
-<<<<<<< HEAD
+
 **Built with ❤️ using Node.js, Firebase, MongoDB & Gemini AI.**
->>>>>>> 6ddff72 (Initial commit - AI Job Application Tracker)
-=======
+
+
 ## ⭐ Project Objective
 
 The main objective of this project is to create a **smart and centralized job application management platform** that combines application tracking with **AI-powered job description analysis**.
 
 It helps students and job seekers better understand job requirements, identify important ATS keywords, organize applications, and manage their overall job search process.
 
----
 
 ## 📌 Project Status
 
